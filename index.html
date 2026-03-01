@@ -32,125 +32,6 @@
       margin-bottom: 24px;
     }
 
-    /* ── Controls panel ─────────────────────────────── */
-    .controls-panel {
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 14px 18px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-      width: 100%;
-      max-width: 320px;
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 1000;
-    }
-
-    .controls-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .toggle-label {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #1a1a2e;
-      user-select: none;
-    }
-
-    .toggle {
-      position: relative;
-      width: 44px;
-      height: 24px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .toggle input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-      position: absolute;
-    }
-
-    .toggle-track {
-      position: absolute;
-      inset: 0;
-      background: #d1d5db;
-      border-radius: 999px;
-      transition: background 0.2s;
-    }
-
-    .toggle input:checked + .toggle-track      { background: #4f46e5; }
-    .toggle input:indeterminate + .toggle-track { background: #a5b4fc; }
-
-    .toggle-thumb {
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 18px;
-      height: 18px;
-      background: #fff;
-      border-radius: 50%;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-      transition: transform 0.2s;
-    }
-
-    .toggle input:checked      ~ .toggle-thumb { transform: translateX(20px); }
-    .toggle input:indeterminate ~ .toggle-thumb { transform: translateX(10px); }
-
-    /* Divider between header and checkboxes */
-    .controls-divider {
-      border: none;
-      border-top: 1px solid #f3f4f6;
-      margin: 12px 0 10px;
-    }
-
-    /* ── Per-item work-group checkboxes ─────────────── */
-    .wg-checkboxes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-    }
-
-    .wg-check-item {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      user-select: none;
-      padding: 4px 8px;
-      border-radius: 8px;
-      transition: background 0.15s;
-    }
-
-    .wg-check-item:hover { background: #f9fafb; }
-
-    .wg-check-item input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
-      accent-color: #4f46e5;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .legend-swatch {
-      width: 20px;
-      height: 13px;
-      border-radius: 3px;
-      border: 2px solid;
-      flex-shrink: 0;
-    }
-
-    .wg-check-item span {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: #374151;
-      white-space: nowrap;
-    }
 
     /* ── Chart wrapper ──────────────────────────────── */
     .chart-wrap {
@@ -240,6 +121,12 @@
       margin-top: 2px;
     }
 
+    .card-type {
+      font-size: 0.50rem;
+      color: #111827;
+      margin-top: 2px;
+    }
+
     /* ── Groups row ─────────────────────────────────── */
     .groups-row {
       position: relative;
@@ -290,27 +177,6 @@
 
     .child-card-wrap .card { }
 
-    /* ── Active work-group styles (toggled via JS) ─── */
-    :root {
-      --ops-color: #6366f1;
-      --ops-bg: rgba(99, 102, 241, 0.05);
-    }
-
-    .legend-swatch.ops-section{ background: var(--ops-bg); border-color: var(--ops-color); }
-
-    .sub-wg-label {
-      position: absolute;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s;
-      z-index: 1;
-    }
-
-    #ops-section-label { color: var(--ops-color); }
 
     /* ── Sub-hierarchies row: ops + planning side by side ── */
     .sub-hierarchies-row {
@@ -478,7 +344,7 @@
       border-radius: 14px;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
       width: 90%;
-      max-width: 420px;
+      max-width: 1020px;
       max-height: 80vh;
       overflow-y: auto;
       padding: 24px;
@@ -532,6 +398,84 @@
       color: #9ca3af;
       padding: 8px 0;
     }
+
+    .modal-assignee {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .modal-assignee:last-child {
+      border-bottom: none;
+    }
+
+    .modal-assignee-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #374151;
+      flex-shrink: 0;
+    }
+
+    .modal-assignee-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 150px;
+    }
+
+    .modal-assignee-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .modal-assignee-email {
+      font-size: 0.72rem;
+      color: #6b7280;
+    }
+
+    .modal-assignee-statuses {
+      display: flex;
+      gap: 10px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .modal-status {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .modal-status-label {
+      font-size: 0.58rem;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .modal-status-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .modal-status-badge.active   { background: #dcfce7; color: #166534; }
+    .modal-status-badge.inactive { background: #fee2e2; color: #991b1b; }
+    .modal-status-badge.pending  { background: #fef9c3; color: #854d0e; }
 
     .modal-field-label {
       display: block;
@@ -595,6 +539,376 @@
       background: #2d2d4e;
     }
 
+    /* ── Assign User button & picker ──────────────── */
+    .assignees-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 8px;
+    }
+
+    .assignees-header .modal-section-title {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .assign-user-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #4f46e5;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .assign-user-btn:hover {
+      background: #e0e7ff;
+      border-color: #a5b4fc;
+    }
+
+    .assign-user-picker {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+    }
+
+    .assign-user-picker.visible {
+      display: flex;
+    }
+
+    .assign-picker-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .assign-picker-header .assign-search-input {
+      flex: 1;
+      margin: 0;
+    }
+
+    .assign-selection-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #4f46e5;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 6px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .assign-search-input {
+      width: 100%;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+      color: #111827;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .assign-search-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px rgba(99,102,241,0.15);
+    }
+
+    .assign-user-list {
+      max-height: 210px;
+      overflow-y: auto;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .assign-user-item-wrap {
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .assign-user-item-wrap:last-child { border-bottom: none; }
+
+    .assign-user-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .assign-user-row:hover { background: #f5f3ff; }
+
+    .assign-user-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .assign-user-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #4f46e5;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .assign-user-expand {
+      background: none;
+      border: none;
+      padding: 8px 10px;
+      cursor: pointer;
+      color: #9ca3af;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: color 0.15s;
+    }
+
+    .assign-user-expand:hover { color: #4f46e5; }
+
+    .assign-user-expand svg {
+      display: block;
+      transition: transform 0.2s;
+    }
+
+    .assign-user-expand.open svg {
+      transform: rotate(90deg);
+    }
+
+    .assign-user-detail {
+      display: none;
+      padding: 8px 14px 10px 35px;
+      background: #f9fafb;
+      border-top: 1px solid #f3f4f6;
+      gap: 18px;
+    }
+
+    .assign-user-detail.visible {
+      display: flex;
+    }
+
+    .assign-user-contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .assign-user-contact-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9ca3af;
+    }
+
+    .assign-user-contact-value {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #111827;
+    }
+
+    .assign-list-header {
+      display: grid;
+      grid-template-columns: 25% 25% 50%;
+      padding: 4px 10px 4px 59px;
+      gap: 0;
+    }
+
+    .assign-list-header > span {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-right: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .assign-user-item-info {
+      display: grid;
+      grid-template-columns: 25% 25% 50%;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .assign-user-item-info > span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding-right: 12px;
+    }
+
+    .assign-user-item-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .assign-user-item-sub {
+      font-size: 0.78rem;
+      color: #111827;
+    }
+
+    .assign-user-item-aor {
+      font-size: 0.78rem;
+      color: #111827;
+    }
+
+    .assign-user-item-incident {
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .assign-user-item-incident.unassigned {
+      color: #16a34a;
+    }
+
+    .assign-user-item-incident.assigned {
+      color: #b45309;
+    }
+
+    .assign-user-empty {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .assign-picker-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .assign-confirm-btn {
+      padding: 7px 18px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fff;
+      background: #4f46e5;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .assign-confirm-btn:hover { background: #4338ca; }
+
+    .assign-cancel-btn {
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #374151;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .assign-cancel-btn:hover { background: #f3f4f6; }
+
+    /* ── Permissions ─────────────────────────────────── */
+    .perm-group {
+      margin-bottom: 14px;
+    }
+
+    .perm-group:last-child { margin-bottom: 0; }
+
+    .perm-group-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9ca3af;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .perm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 16px;
+    }
+
+    .perm-toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 6px;
+      border-radius: 6px;
+      transition: background 0.1s;
+    }
+
+    .perm-toggle-item:hover { background: #f9fafb; }
+
+    .perm-name {
+      font-size: 0.8rem;
+      color: #374151;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .perm-toggle {
+      position: relative;
+      width: 34px;
+      height: 19px;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-left: 10px;
+    }
+
+    .perm-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .perm-track {
+      position: absolute;
+      inset: 0;
+      background: #d1d5db;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+
+    .perm-toggle input:checked + .perm-track { background: #4f46e5; }
+
+    .perm-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    .perm-toggle input:checked ~ .perm-thumb { transform: translateX(15px); }
+
   </style>
 </head>
 <body>
@@ -605,28 +919,8 @@
   <h1>Incident Roster</h1>
   <p class="subtitle">Organizational Chart — Incident Command Structure</p>
 
-  <div class="controls-panel">
-    <div class="controls-header">
-      <span class="toggle-label">Show Work Groups</span>
-      <label class="toggle" aria-label="Show all work groups">
-        <input type="checkbox" id="wg-toggle" />
-        <span class="toggle-track"></span>
-        <span class="toggle-thumb"></span>
-      </label>
-    </div>
-    <hr class="controls-divider" />
-    <div class="wg-checkboxes">
-      <label class="wg-check-item">
-        <input type="checkbox" id="cb-ops-section" />
-        <div class="legend-swatch ops-section"></div>
-        <span>Operations Section</span>
-      </label>
-    </div>
-  </div>
 
   <div class="chart-wrap" id="chart">
-    <!-- Sub work-group overlay (ops-section drawn as SVG polygon) -->
-    <div class="sub-wg-label" id="ops-section-label">Operations Section</div>
 
     <svg class="connectors" id="connectors" aria-hidden="true"></svg>
 
@@ -634,9 +928,11 @@
     <div class="commander-row">
       <div class="card" id="imt-member-card">
         <div class="card-name">Member of IMT</div>
+        <div class="card-title">3 Assigned</div>
       </div>
       <div class="card commander" id="commander-card">
         <div class="card-name">Incident Commander</div>
+        <div class="card-title">1 Assigned</div>
       </div>
     </div>
 
@@ -650,6 +946,7 @@
               <div class="card-name">Operations Section</div>
               <div class="card-title">Work Team</div>
               <div class="card-leader">Leader: Marcus Rivera</div>
+              <div class="card-type">Type: Section</div>
             </div>
           </div>
         </div>
@@ -662,6 +959,7 @@
               <div class="card-name">Planning Section</div>
               <div class="card-title">Work Team</div>
               <div class="card-leader">Leader: Sarah Chen</div>
+              <div class="card-type">Type: Section</div>
             </div>
           </div>
         </div>
@@ -674,6 +972,7 @@
               <div class="card-name">Logistics Section</div>
               <div class="card-title">Work Team</div>
               <div class="card-leader">Leader: James Okafor</div>
+              <div class="card-type">Type: Section</div>
             </div>
           </div>
         </div>
@@ -686,6 +985,7 @@
               <div class="card-name">Finance/Admin Section</div>
               <div class="card-title">Work Team</div>
               <div class="card-leader">Leader: Diana Patel</div>
+              <div class="card-type">Type: Section</div>
             </div>
           </div>
         </div>
@@ -698,6 +998,7 @@
               <div class="card-name">Command Staff</div>
               <div class="card-title">Work Team</div>
               <div class="card-leader">Leader: Robert Kim</div>
+              <div class="card-type">Type: Command Staff</div>
             </div>
           </div>
         </div>
@@ -714,12 +1015,14 @@
         <div class="spine-children">
           <div class="card" id="staging-area-card">
             <div class="card-name">Staging Area Alpha Manager</div>
+            <div class="card-title">1 Assigned</div>
           </div>
           <div class="spine-node" id="branch-alpha-node">
             <div class="card" id="branch-alpha-card">
               <div class="card-name">Branch Alpha</div>
               <div class="card-title">Work Team</div>
               <div class="card-leader">Leader: Angela Torres</div>
+              <div class="card-type">Type: Branch</div>
             </div>
             <div class="spine-group">
               <div class="spine-spacer"></div>
@@ -729,6 +1032,7 @@
                     <div class="card-name">Division Alpha</div>
                     <div class="card-title">Work Team</div>
                     <div class="card-leader">Leader: Kevin Nguyen</div>
+                    <div class="card-type">Type: Division</div>
                   </div>
                   <div class="spine-group">
                     <div class="spine-spacer"></div>
@@ -737,11 +1041,13 @@
                         <div class="card-name">Strike Team Alpha</div>
                         <div class="card-title">Work Team</div>
                         <div class="card-leader">Leader: Luis Morales</div>
+                        <div class="card-type">Type: Strike Team</div>
                       </div>
                       <div class="card" id="tf-alpha-card">
                         <div class="card-name">Task Force Alpha</div>
                         <div class="card-title">Work Team</div>
                         <div class="card-leader">Leader: Priya Sharma</div>
+                        <div class="card-type">Type: Task Force</div>
                       </div>
                     </div>
                   </div>
@@ -751,6 +1057,7 @@
                     <div class="card-name">Group Alpha</div>
                     <div class="card-title">Work Team</div>
                     <div class="card-leader">Leader: Tom Bradley</div>
+                    <div class="card-type">Type: Group</div>
                   </div>
                   <div class="spine-group">
                     <div class="spine-spacer"></div>
@@ -759,11 +1066,13 @@
                         <div class="card-name">Strike Team Bravo</div>
                         <div class="card-title">Work Team</div>
                         <div class="card-leader">Leader: Megan Foster</div>
+                        <div class="card-type">Type: Strike Team</div>
                       </div>
                       <div class="card" id="sf-bravo-card">
                         <div class="card-name">Strike Force Bravo</div>
                         <div class="card-title">Work Team</div>
                         <div class="card-leader">Leader: Daniel Hayes</div>
+                        <div class="card-type">Type: Strike Force</div>
                       </div>
                     </div>
                   </div>
@@ -773,6 +1082,7 @@
           </div>
           <div class="card" id="air-ops-card">
             <div class="card-name">Air Operations Branch Alpha</div>
+            <div class="card-title">0 Assigned</div>
           </div>
         </div>
       </div><!-- /ops-sub -->
@@ -783,21 +1093,27 @@
         <div class="spine-children" id="planning-units-row">
           <div class="card" id="resource-unit-card">
             <div class="card-name">Resource Unit Leader</div>
+            <div class="card-title">2 Assigned</div>
           </div>
           <div class="card" id="situation-unit-card">
             <div class="card-name">Situation Unit Leader</div>
+            <div class="card-title">1 Assigned</div>
           </div>
           <div class="card" id="documentation-unit-card">
             <div class="card-name">Documentation Unit Leader</div>
+            <div class="card-title">1 Assigned</div>
           </div>
           <div class="card" id="demob-unit-card">
             <div class="card-name">Demobilization Unit Leader</div>
+            <div class="card-title">0 Assigned</div>
           </div>
           <div class="card" id="environmental-unit-card">
             <div class="card-name">Environmental Unit Leader</div>
+            <div class="card-title">0 Assigned</div>
           </div>
           <div class="card" id="technical-specialist-card">
             <div class="card-name">Technical Specialist</div>
+            <div class="card-title">1 Assigned</div>
           </div>
         </div>
       </div><!-- /planning-sub -->
@@ -811,18 +1127,22 @@
               <div class="card-name">Service Branch</div>
               <div class="card-title">Work Team</div>
               <div class="card-leader">Leader: Rachel Simmons</div>
+              <div class="card-type">Type: Branch</div>
             </div>
             <div class="spine-group">
               <div class="spine-spacer"></div>
               <div class="spine-children">
                 <div class="card" id="comms-unit-card">
                   <div class="card-name">Communications Unit Leader</div>
+                  <div class="card-title">1 Assigned</div>
                 </div>
                 <div class="card" id="medical-unit-card">
                   <div class="card-name">Medical Unit Leader</div>
+                  <div class="card-title">2 Assigned</div>
                 </div>
                 <div class="card" id="food-unit-card">
                   <div class="card-name">Food Unit Leader</div>
+                  <div class="card-title">0 Assigned</div>
                 </div>
               </div>
             </div>
@@ -832,21 +1152,26 @@
               <div class="card-name">Support Branch</div>
               <div class="card-title">Work Team</div>
               <div class="card-leader">Leader: Chris Lawson</div>
+              <div class="card-type">Type: Branch</div>
             </div>
             <div class="spine-group">
               <div class="spine-spacer"></div>
               <div class="spine-children">
                 <div class="card" id="supply-unit-card">
                   <div class="card-name">Supply Unit Leader</div>
+                  <div class="card-title">1 Assigned</div>
                 </div>
                 <div class="card" id="ground-support-unit-card">
                   <div class="card-name">Ground Support Unit Leader</div>
+                  <div class="card-title">0 Assigned</div>
                 </div>
                 <div class="card" id="facilities-unit-card">
                   <div class="card-name">Facilities Unit Leader</div>
+                  <div class="card-title">1 Assigned</div>
                 </div>
                 <div class="card" id="vessel-support-unit-card">
                   <div class="card-name">Vessel Support Unit Leader</div>
+                  <div class="card-title">0 Assigned</div>
                 </div>
               </div>
             </div>
@@ -860,15 +1185,19 @@
         <div class="spine-children">
           <div class="card" id="time-unit-card">
             <div class="card-name">Time Unit Leader</div>
+            <div class="card-title">1 Assigned</div>
           </div>
           <div class="card" id="procurement-unit-card">
             <div class="card-name">Procurement Unit Leader</div>
+            <div class="card-title">0 Assigned</div>
           </div>
           <div class="card" id="claims-unit-card">
             <div class="card-name">Claims Unit Leader</div>
+            <div class="card-title">1 Assigned</div>
           </div>
           <div class="card" id="cost-unit-card">
             <div class="card-name">Cost Unit Leader</div>
+            <div class="card-title">0 Assigned</div>
           </div>
         </div>
       </div><!-- /finance-sub -->
@@ -879,18 +1208,23 @@
         <div class="spine-children">
           <div class="card" id="pio-card">
             <div class="card-name">Public Information Officer</div>
+            <div class="card-title">1 Assigned</div>
           </div>
           <div class="card" id="legal-card">
             <div class="card-name">Legal Officer</div>
+            <div class="card-title">1 Assigned</div>
           </div>
           <div class="card" id="liaison-card">
             <div class="card-name">Liaison Officer</div>
+            <div class="card-title">0 Assigned</div>
           </div>
           <div class="card" id="safety-card">
             <div class="card-name">Safety Officer</div>
+            <div class="card-title">1 Assigned</div>
           </div>
           <div class="card" id="ics-advisor-card">
             <div class="card-name">ICS Advisor</div>
+            <div class="card-title">0 Assigned</div>
           </div>
         </div>
       </div><!-- /command-staff-sub -->
@@ -934,18 +1268,36 @@
         <button class="modal-close" id="modal-close">&times;</button>
       </div>
       <div class="modal-section">
-        <div class="modal-section-title">Assignees</div>
-        <div class="modal-placeholder">No assignees yet</div>
+        <div class="assignees-header">
+          <div class="modal-section-title">Assignees</div>
+          <button class="assign-user-btn" id="assign-user-btn">+ Assign User</button>
+        </div>
+        <div class="assign-user-picker" id="assign-user-picker">
+          <div class="assign-picker-header">
+            <span class="assign-selection-count" id="assign-selection-count">0 selected</span>
+            <input type="text" class="assign-search-input" id="assign-search-input" placeholder="Search by name, email, or AOR…" />
+          </div>
+          <div class="assign-list-header">
+            <span>Name</span>
+            <span>Home AOR</span>
+            <span>Assigned to Incident</span>
+          </div>
+          <div class="assign-user-list" id="assign-user-list"></div>
+          <div class="assign-picker-actions">
+            <button class="assign-confirm-btn" id="assign-confirm-btn">Add Selected</button>
+            <button class="assign-cancel-btn" id="assign-cancel-btn">Cancel</button>
+          </div>
+        </div>
+        <div id="modal-assignees"></div>
       </div>
       <div class="modal-section">
         <div class="modal-section-title">Permissions</div>
-        <div class="modal-placeholder">No permissions configured</div>
+        <div id="modal-permissions"></div>
       </div>
     </div>
   </div>
 
   <script>
-    const toggle        = document.getElementById('wg-toggle');
     const chart         = document.getElementById('chart');
     const svgEl         = document.getElementById('connectors');
     const cmdCard       = document.getElementById('commander-card');
@@ -976,9 +1328,6 @@
     const demobUnitCard         = document.getElementById('demob-unit-card');
     const environmentalUnitCard = document.getElementById('environmental-unit-card');
     const technicalSpecCard     = document.getElementById('technical-specialist-card');
-
-    const opsSectionLabel  = document.getElementById('ops-section-label');
-    let   opsSectionVisible = false;
 
 
     const logisticsChiefCard = document.getElementById('logistics-chief-card');
@@ -1135,149 +1484,374 @@
       svgEl.appendChild(el);
     }
 
-    // Draw Operations Section as a stepped SVG polygon so it wraps only
-    // opsChiefCard at the top (narrow) and expands to the full ops-sub width
-    // below — preventing it from bleeding over PIO / Liaison Officer.
-    function drawOpsSectionPolygon() {
-      // Hide label when invisible
-      opsSectionLabel.style.opacity = opsSectionVisible ? '1' : '0';
-      if (!opsSectionVisible) return;
-
-      const chartRect = chart.getBoundingClientRect();
-      const pad = 14;
-
-      function px(el) {
-        const r = el.getBoundingClientRect();
-        return {
-          left:   r.left   - chartRect.left,
-          right:  r.right  - chartRect.left,
-          top:    r.top    - chartRect.top,
-          bottom: r.bottom - chartRect.top,
-        };
-      }
-
-      const oc = px(opsChiefCard);
-
-      const subCards = [stagingAreaCard, branchCard, airOpsCard, divAlphaCard, groupAlphaCard, stAlphaCard, tfAlphaCard, stBravoCard, sfBravoCard];
-      const subRects  = subCards.map(px);
-      const subLeft   = Math.min(...subRects.map(r => r.left));
-      const subRight  = Math.max(...subRects.map(r => r.right));
-      const subTop    = Math.min(...subRects.map(r => r.top));
-      const subBottom = Math.max(...subRects.map(r => r.bottom));
-
-      const stepY = oc.bottom + (subTop - oc.bottom) / 2;
-
-      const ocL  = oc.left  - pad;
-      const ocR  = oc.right + pad;
-      const ocT  = oc.top   - pad;
-      const subL = subLeft  - pad;
-      const subR = subRight + pad;
-      const subB = subBottom + pad;
-
-      // Stepped polygon vertices (clockwise):
-      // top portion = ops chief width, bottom portion = full ops-sub width
-      const pts = [
-        [ocL,  ocT ],   // top-left  of ops chief
-        [ocR,  ocT ],   // top-right of ops chief
-        [ocR,  stepY],  // right side drops to step
-        [subR, stepY],  // step out to ops-sub right
-        [subR, subB ],  // bottom-right
-        [subL, subB ],  // bottom-left
-        [subL, stepY],  // step in from ops-sub left
-        [ocL,  stepY],  // back to ops chief left
-      ].map(([x, y]) => `${x},${y}`).join(' ');
-
-      const polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-      polygon.setAttribute('points', pts);
-      polygon.setAttribute('fill', 'rgba(99,102,241,0.05)');
-      polygon.setAttribute('stroke', '#6366f1');
-      polygon.setAttribute('stroke-width', '2.5');
-      polygon.setAttribute('stroke-linejoin', 'round');
-      // Insert before all connector lines so lines render on top
-      svgEl.insertBefore(polygon, svgEl.firstChild);
-
-      // Position the label at the top-left of the ops chief portion
-      opsSectionLabel.style.top  = (ocT + 8)  + 'px';
-      opsSectionLabel.style.left = (ocL + 12) + 'px';
-    }
-
-    function positionSubWgBoxes() {
-      drawOpsSectionPolygon();
-    }
 
     function update() {
       positionNestedSpineGroups();
       positionSubHierarchies();
       drawConnectors();
-      positionSubWgBoxes();
     }
-
-    // Config: each work-group checkbox → what to show/hide
-    const wgItems = [
-      {
-        cbId: 'cb-ops-section',
-        show: () => { opsSectionVisible = true; },
-        hide: () => { opsSectionVisible = false; },
-      },
-    ];
-
-    // Attach checkbox elements to config entries
-    wgItems.forEach(item => { item.cb = document.getElementById(item.cbId); });
-
-    // Sync master toggle state based on individual checkboxes
-    function syncMasterToggle() {
-      const checkedCount = wgItems.filter(i => i.cb.checked).length;
-      if (checkedCount === 0) {
-        toggle.checked = false;
-        toggle.indeterminate = false;
-      } else if (checkedCount === wgItems.length) {
-        toggle.checked = true;
-        toggle.indeterminate = false;
-      } else {
-        toggle.checked = false;
-        toggle.indeterminate = true;
-      }
-    }
-
-    // Apply a single work-group item
-    function applyItem(item) {
-      item.checked ? item.show() : item.hide();
-    }
-
-    // Master toggle: set all checkboxes and apply all items
-    toggle.addEventListener('change', () => {
-      const on = toggle.checked;
-      toggle.indeterminate = false;
-      wgItems.forEach(item => {
-        item.cb.checked = on;
-        on ? item.show() : item.hide();
-      });
-      setTimeout(update, 320);
-    });
-
-    // Individual checkboxes
-    wgItems.forEach(item => {
-      item.cb.addEventListener('change', () => {
-        item.cb.checked ? item.show() : item.hide();
-        syncMasterToggle();
-        setTimeout(update, 320);
-      });
-    });
 
     window.addEventListener('resize', update);
     requestAnimationFrame(() => requestAnimationFrame(update));
 
     // ── Modal ──────────────────────────────────────────
-    const modalOverlay = document.getElementById('modal-overlay');
-    const modalTitle   = document.getElementById('modal-title');
+    const modalOverlay   = document.getElementById('modal-overlay');
+    const modalTitle     = document.getElementById('modal-title');
+    const modalAssignees = document.getElementById('modal-assignees');
+
+    // Full personnel roster — available for assignment to any position
+    const userRoster = [
+      { name: 'John Mitchell',    email: 'j.mitchell@incident.gov',   phone: '(503) 555-0142', aor: 'Northern District',  incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Laura Jensen',     email: 'l.jensen@incident.gov',     phone: '(415) 555-0287', aor: 'Central Command',    incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Carlos Ruiz',      email: 'c.ruiz@incident.gov',       phone: '(619) 555-0394', aor: 'Southern District',  incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Amy Nakamura',     email: 'a.nakamura@incident.gov',   phone: '(831) 555-0156', aor: 'Coastal Zone',       incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Marcus Rivera',    email: 'm.rivera@incident.gov',     phone: '(702) 555-0219', aor: 'Western Region',     incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Sarah Chen',       email: 's.chen@incident.gov',       phone: '(206) 555-0473', aor: 'Eastern Region',     incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'James Okafor',     email: 'j.okafor@incident.gov',     phone: '(213) 555-0381', aor: 'Metro Area',         incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Diana Patel',      email: 'd.patel@incident.gov',      phone: '(720) 555-0264', aor: 'Mountain Region',    incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Robert Kim',       email: 'r.kim@incident.gov',        phone: '(503) 555-0317', aor: 'Northern District',  incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Frank Delgado',    email: 'f.delgado@incident.gov',    phone: '(619) 555-0428', aor: 'Southern District',  incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Angela Torres',    email: 'a.torres@incident.gov',     phone: '(831) 555-0195', aor: 'Coastal Zone',       incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Kevin Nguyen',     email: 'k.nguyen@incident.gov',     phone: '(702) 555-0342', aor: 'Western Region',     incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Luis Morales',     email: 'l.morales@incident.gov',    phone: '(415) 555-0516', aor: 'Central Command',    incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Priya Sharma',     email: 'p.sharma@incident.gov',     phone: '(206) 555-0237', aor: 'Eastern Region',     incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Tom Bradley',      email: 't.bradley@incident.gov',    phone: '(213) 555-0449', aor: 'Metro Area',         incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Megan Foster',     email: 'm.foster@incident.gov',     phone: '(503) 555-0183', aor: 'Northern District',  incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Daniel Hayes',     email: 'd.hayes@incident.gov',      phone: '(720) 555-0391', aor: 'Mountain Region',    incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Helen Park',       email: 'h.park@incident.gov',       phone: '(831) 555-0274', aor: 'Coastal Zone',       incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Omar Fayed',       email: 'o.fayed@incident.gov',      phone: '(619) 555-0362', aor: 'Southern District',  incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Brenda Walsh',     email: 'b.walsh@incident.gov',      phone: '(702) 555-0481', aor: 'Western Region',     incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Tim Gerber',       email: 't.gerber@incident.gov',     phone: '(206) 555-0158', aor: 'Eastern Region',     incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Nadia Volkov',     email: 'n.volkov@incident.gov',     phone: '(415) 555-0329', aor: 'Central Command',    incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Rachel Simmons',   email: 'r.simmons@incident.gov',    phone: '(213) 555-0567', aor: 'Metro Area',         incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Chris Lawson',     email: 'c.lawson@incident.gov',     phone: '(503) 555-0246', aor: 'Northern District',  incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Derek Wu',         email: 'd.wu@incident.gov',         phone: '(831) 555-0413', aor: 'Coastal Zone',       incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Sandra Ellis',     email: 's.ellis@incident.gov',      phone: '(720) 555-0178', aor: 'Mountain Region',    incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Paul Regan',       email: 'p.regan@incident.gov',      phone: '(619) 555-0295', aor: 'Southern District',  incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Victor Gomez',     email: 'v.gomez@incident.gov',      phone: '(702) 555-0534', aor: 'Western Region',     incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Janet Monroe',     email: 'j.monroe@incident.gov',     phone: '(206) 555-0362', aor: 'Eastern Region',     incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Greg Holt',        email: 'g.holt@incident.gov',       phone: '(415) 555-0147', aor: 'Central Command',    incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Michelle Tran',    email: 'm.tran@incident.gov',       phone: '(213) 555-0483', aor: 'Metro Area',         incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Alicia Grant',     email: 'a.grant@incident.gov',      phone: '(503) 555-0371', aor: 'Northern District',  incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Raymond Beck',     email: 'r.beck@incident.gov',       phone: '(619) 555-0218', aor: 'Southern District',  incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Karen Yates',      email: 'k.yates@incident.gov',      phone: '(831) 555-0349', aor: 'Coastal Zone',       incident: 'Ridgeline Wildfire 2026'   },
+      { name: 'Trevor Mills',     email: 't.mills@incident.gov',      phone: '(720) 555-0426', aor: 'Mountain Region',    incident: 'Unassigned'                },
+      { name: 'Sophia Adeyemi',   email: 's.adeyemi@incident.gov',    phone: '(702) 555-0193', aor: 'Western Region',     incident: 'Unassigned'                },
+      { name: 'Ivan Petrov',      email: 'i.petrov@incident.gov',     phone: '(206) 555-0574', aor: 'Eastern Region',     incident: 'Unassigned'                },
+      { name: 'Camille Dubois',   email: 'c.dubois@incident.gov',     phone: '(415) 555-0261', aor: 'Central Command',    incident: 'Clearwater Flood Response' },
+      { name: 'Marcus Webb',      email: 'm.webb@incident.gov',       phone: '(213) 555-0318', aor: 'Metro Area',         incident: 'Clearwater Flood Response' },
+      { name: 'Fatima Al-Hassan', email: 'f.alhassan@incident.gov',   phone: '(503) 555-0492', aor: 'Northern District',  incident: 'Unassigned'                },
+    ];
+
+    let currentPositionName = '';
+
+    const assigneeData = {
+      'Incident Commander':           [{n:'John Mitchell',   e:'j.mitchell@incident.gov',  act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Member of IMT':                [{n:'Laura Jensen',    e:'l.jensen@incident.gov',    act:'Active',   chk:'Checked In',  sgn:'Signed In'},{n:'Carlos Ruiz',e:'c.ruiz@incident.gov',act:'Active',chk:'Checked In',sgn:'Pending'},{n:'Amy Nakamura',e:'a.nakamura@incident.gov',act:'Inactive',chk:'Not Checked In',sgn:'Not Signed In'}],
+      'Operations Section':           [{n:'Marcus Rivera',   e:'m.rivera@incident.gov',    act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Planning Section':             [{n:'Sarah Chen',      e:'s.chen@incident.gov',      act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Logistics Section':            [{n:'James Okafor',    e:'j.okafor@incident.gov',    act:'Active',   chk:'Checked In',  sgn:'Pending'}],
+      'Finance/Admin Section':        [{n:'Diana Patel',     e:'d.patel@incident.gov',     act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Command Staff':                [{n:'Robert Kim',      e:'r.kim@incident.gov',       act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Staging Area Alpha Manager':   [{n:'Frank Delgado',   e:'f.delgado@incident.gov',   act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Branch Alpha':                 [{n:'Angela Torres',   e:'a.torres@incident.gov',    act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Division Alpha':               [{n:'Kevin Nguyen',    e:'k.nguyen@incident.gov',    act:'Active',   chk:'Not Checked In', sgn:'Pending'}],
+      'Strike Team Alpha':            [{n:'Luis Morales',    e:'l.morales@incident.gov',   act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Task Force Alpha':             [{n:'Priya Sharma',    e:'p.sharma@incident.gov',    act:'Active',   chk:'Checked In',  sgn:'Pending'}],
+      'Group Alpha':                  [{n:'Tom Bradley',     e:'t.bradley@incident.gov',   act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Strike Team Bravo':            [{n:'Megan Foster',    e:'m.foster@incident.gov',    act:'Inactive', chk:'Not Checked In', sgn:'Not Signed In'}],
+      'Strike Force Bravo':           [{n:'Daniel Hayes',    e:'d.hayes@incident.gov',     act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Air Operations Branch Alpha':  [],
+      'Resource Unit Leader':         [{n:'Helen Park',      e:'h.park@incident.gov',      act:'Active',   chk:'Checked In',  sgn:'Signed In'},{n:'Omar Fayed',e:'o.fayed@incident.gov',act:'Active',chk:'Checked In',sgn:'Pending'}],
+      'Situation Unit Leader':        [{n:'Brenda Walsh',    e:'b.walsh@incident.gov',     act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Documentation Unit Leader':    [{n:'Tim Gerber',      e:'t.gerber@incident.gov',    act:'Active',   chk:'Not Checked In', sgn:'Not Signed In'}],
+      'Demobilization Unit Leader':   [],
+      'Environmental Unit Leader':    [],
+      'Technical Specialist':         [{n:'Nadia Volkov',    e:'n.volkov@incident.gov',    act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Service Branch':               [{n:'Rachel Simmons',  e:'r.simmons@incident.gov',   act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Support Branch':               [{n:'Chris Lawson',    e:'c.lawson@incident.gov',    act:'Active',   chk:'Checked In',  sgn:'Pending'}],
+      'Communications Unit Leader':   [{n:'Derek Wu',        e:'d.wu@incident.gov',        act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Medical Unit Leader':          [{n:'Sandra Ellis',    e:'s.ellis@incident.gov',     act:'Active',   chk:'Checked In',  sgn:'Signed In'},{n:'Paul Regan',e:'p.regan@incident.gov',act:'Inactive',chk:'Not Checked In',sgn:'Not Signed In'}],
+      'Food Unit Leader':             [],
+      'Supply Unit Leader':           [{n:'Victor Gomez',    e:'v.gomez@incident.gov',     act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Ground Support Unit Leader':   [],
+      'Facilities Unit Leader':       [{n:'Janet Monroe',    e:'j.monroe@incident.gov',    act:'Active',   chk:'Checked In',  sgn:'Pending'}],
+      'Vessel Support Unit Leader':   [],
+      'Time Unit Leader':             [{n:'Greg Holt',       e:'g.holt@incident.gov',      act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Procurement Unit Leader':      [],
+      'Claims Unit Leader':           [{n:'Michelle Tran',   e:'m.tran@incident.gov',      act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Cost Unit Leader':             [],
+      'Public Information Officer':   [{n:'Alicia Grant',    e:'a.grant@incident.gov',     act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'Legal Officer':                [{n:'Raymond Beck',    e:'r.beck@incident.gov',      act:'Active',   chk:'Checked In',  sgn:'Pending'}],
+      'Liaison Officer':              [],
+      'Safety Officer':               [{n:'Karen Yates',     e:'k.yates@incident.gov',     act:'Active',   chk:'Checked In',  sgn:'Signed In'}],
+      'ICS Advisor':                  [],
+    };
+
+    function statusClass(val) {
+      if (/^Active$|^Checked In$|^Signed In$/.test(val)) return 'active';
+      if (/^Inactive$|^Not Checked In$|^Not Signed In$/.test(val)) return 'inactive';
+      return 'pending';
+    }
+
+    function renderAssignees(positionName) {
+      const list = assigneeData[positionName] || [];
+      if (list.length === 0) {
+        modalAssignees.innerHTML = '<div class="modal-placeholder">No assignees yet</div>';
+      } else {
+        modalAssignees.innerHTML = list.map(a => {
+          const initials = a.n.split(' ').map(w => w[0]).join('');
+          return `<div class="modal-assignee">
+            <div class="modal-assignee-avatar">${initials}</div>
+            <div class="modal-assignee-info">
+              <span class="modal-assignee-name">${a.n}</span>
+              <span class="modal-assignee-email">${a.e}</span>
+            </div>
+            <div class="modal-assignee-statuses">
+              <div class="modal-status">
+                <span class="modal-status-label">Activation</span>
+                <span class="modal-status-badge ${statusClass(a.act)}">${a.act}</span>
+              </div>
+              <div class="modal-status">
+                <span class="modal-status-label">Check-In</span>
+                <span class="modal-status-badge ${statusClass(a.chk)}">${a.chk}</span>
+              </div>
+              <div class="modal-status">
+                <span class="modal-status-label">Sign-In</span>
+                <span class="modal-status-badge ${statusClass(a.sgn)}">${a.sgn}</span>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+      // Hide picker whenever assignees are (re)rendered
+      hidePicker();
+    }
+
+    const assignUserBtn       = document.getElementById('assign-user-btn');
+    const assignUserPicker    = document.getElementById('assign-user-picker');
+    const assignUserList      = document.getElementById('assign-user-list');
+    const assignSearchInput   = document.getElementById('assign-search-input');
+    const assignConfirmBtn    = document.getElementById('assign-confirm-btn');
+    const assignCancelBtn     = document.getElementById('assign-cancel-btn');
+    const assignSelectionCount = document.getElementById('assign-selection-count');
+
+    function updateSelectionCount() {
+      const n = assignUserList.querySelectorAll('input[type="checkbox"]:checked').length;
+      assignSelectionCount.textContent = n === 1 ? '1 selected' : `${n} selected`;
+    }
+
+    function hidePicker() {
+      assignUserPicker.classList.remove('visible');
+      assignUserList.innerHTML = '';
+      assignSearchInput.value = '';
+      updateSelectionCount();
+    }
+
+    function renderUserList(users) {
+      if (users.length === 0) {
+        assignUserList.innerHTML = '<div class="assign-user-empty">No users found</div>';
+        return;
+      }
+      assignUserList.innerHTML = users.map(u => {
+        const isUnassigned = u.incident === 'Unassigned';
+        const incidentClass = isUnassigned ? 'unassigned' : 'assigned';
+        const safeEmail = u.email.replace(/[@.]/g, '_');
+        return `
+        <div class="assign-user-item-wrap">
+          <div class="assign-user-row">
+            <button class="assign-user-expand" type="button" data-detail="detail-${safeEmail}" aria-label="Show contact info">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4.5 2L9.5 7L4.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <label class="assign-user-item">
+              <input type="checkbox" value="${u.email}" />
+              <div class="assign-user-item-info">
+                <span class="assign-user-item-name">${u.name}</span>
+                <span class="assign-user-item-aor">${u.aor}</span>
+                <span class="assign-user-item-incident ${incidentClass}">${u.incident}</span>
+              </div>
+            </label>
+          </div>
+          <div class="assign-user-detail" id="detail-${safeEmail}">
+            <div class="assign-user-contact-item">
+              <span class="assign-user-contact-label">Email</span>
+              <span class="assign-user-contact-value">${u.email}</span>
+            </div>
+            <div class="assign-user-contact-item">
+              <span class="assign-user-contact-label">Phone</span>
+              <span class="assign-user-contact-value">${u.phone}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+      // Attach change listeners to update the counter
+      assignUserList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', updateSelectionCount);
+      });
+    }
+
+    function getAvailable(positionName) {
+      const assigned = new Set((assigneeData[positionName] || []).map(a => a.e));
+      return userRoster.filter(u => !assigned.has(u.email));
+    }
+
+    function showPicker(positionName) {
+      assignSearchInput.value = '';
+      updateSelectionCount();
+      renderUserList(getAvailable(positionName));
+      assignUserPicker.classList.add('visible');
+    }
+
+    assignUserList.addEventListener('click', e => {
+      const btn = e.target.closest('.assign-user-expand');
+      if (!btn) return;
+      e.preventDefault();
+      const detail = document.getElementById(btn.dataset.detail);
+      if (!detail) return;
+      const isOpen = detail.classList.toggle('visible');
+      btn.classList.toggle('open', isOpen);
+    });
+
+    assignSearchInput.addEventListener('input', () => {
+      const q = assignSearchInput.value.toLowerCase();
+      const filtered = getAvailable(currentPositionName).filter(u =>
+        !q ||
+        u.name.toLowerCase().includes(q) ||
+        u.email.toLowerCase().includes(q) ||
+        u.aor.toLowerCase().includes(q)
+      );
+      renderUserList(filtered);
+    });
+
+    assignUserBtn.addEventListener('click', () => {
+      if (assignUserPicker.classList.contains('visible')) {
+        hidePicker();
+      } else {
+        showPicker(currentPositionName);
+      }
+    });
+
+    assignCancelBtn.addEventListener('click', hidePicker);
+
+    assignConfirmBtn.addEventListener('click', () => {
+      const checked = Array.from(
+        assignUserList.querySelectorAll('input[type="checkbox"]:checked')
+      ).map(cb => cb.value);
+      if (checked.length === 0) return;
+      if (!assigneeData[currentPositionName]) assigneeData[currentPositionName] = [];
+      checked.forEach(email => {
+        const user = userRoster.find(u => u.email === email);
+        if (!user) return;
+        assigneeData[currentPositionName].push({
+          n:   user.name,
+          e:   user.email,
+          act: 'Pending',
+          chk: 'Not Checked In',
+          sgn: 'Not Signed In',
+        });
+      });
+      renderAssignees(currentPositionName);
+    });
+
+    const PERMISSION_GROUPS = [
+      { label: null, items: [
+        'Self-Activation',
+        'Self Check-In',
+      ]},
+      { label: 'SITREP', items: [
+        'Draft SITREP',
+        'Approve/Reject SITREP',
+      ]},
+      { label: 'Map Layers', items: [
+        'Draft Map Layer',
+        'Approve/Reject Map Layer',
+      ]},
+      { label: 'Notifications', items: [
+        'Draft Notification',
+        'Approve/Reject Notification',
+      ]},
+      { label: 'Incident Cards', items: [
+        'Edit Incident Card 202',
+        'Edit Incident Card 203',
+        'Edit Incident Card 204',
+        'Edit Incident Card 204A',
+        'Edit Incident Card 205',
+        'Edit Incident Card 206',
+        'Edit Incident Card 208',
+        'Edit Incident Card 209',
+        'Edit Incident Card 211',
+        'Edit Incident Card 214',
+        'Edit Incident Card Unified 215 + 234',
+        'Edit Incident Card 215A',
+        'Edit Incident Card 221',
+        'Edit Incident Card 238',
+      ]},
+      { label: 'Incident Management', items: [
+        'Edit Incident Roster',
+        'Generate IAP',
+        'Advance Phase',
+        'Advance Operational Period',
+        'Edit Incident Settings',
+      ]},
+      { label: 'AI & Tools', items: [
+        'Access PRATUS AI',
+      ]},
+    ];
+
+    const permissionsData = {};
+
+    function getPositionPerms(positionName) {
+      if (!permissionsData[positionName]) {
+        permissionsData[positionName] = {};
+        PERMISSION_GROUPS.forEach(g => g.items.forEach(p => {
+          permissionsData[positionName][p] = false;
+        }));
+      }
+      return permissionsData[positionName];
+    }
+
+    function renderPermissions(positionName) {
+      const perms = getPositionPerms(positionName);
+      const el = document.getElementById('modal-permissions');
+      el.innerHTML = PERMISSION_GROUPS.map(group => `
+        <div class="perm-group">
+          ${group.label ? `<div class="perm-group-label">${group.label}</div>` : ''}
+          <div class="perm-grid">
+            ${group.items.map(p => `
+              <div class="perm-toggle-item">
+                <span class="perm-name">${p}</span>
+                <label class="perm-toggle">
+                  <input type="checkbox" data-perm="${p}" ${perms[p] ? 'checked' : ''} />
+                  <span class="perm-track"></span>
+                  <span class="perm-thumb"></span>
+                </label>
+              </div>`).join('')}
+          </div>
+        </div>`).join('');
+
+      el.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          getPositionPerms(positionName)[cb.dataset.perm] = cb.checked;
+        });
+      });
+    }
+
+    function openDetailModal(card) {
+      const name = card.querySelector('.card-name');
+      currentPositionName = name ? name.textContent : 'Position';
+      modalTitle.textContent = currentPositionName;
+      renderAssignees(currentPositionName);
+      renderPermissions(currentPositionName);
+      modalOverlay.classList.add('active');
+    }
 
     document.querySelectorAll('.card').forEach(card => {
       card.style.cursor = 'pointer';
       card.addEventListener('click', (e) => {
         e.stopPropagation();
-        const name = card.querySelector('.card-name');
-        modalTitle.textContent = name ? name.textContent : 'Position';
-        modalOverlay.classList.add('active');
+        openDetailModal(card);
       });
     });
 
@@ -1386,9 +1960,7 @@
       card.style.cursor = 'pointer';
       card.addEventListener('click', (e) => {
         e.stopPropagation();
-        const name = card.querySelector('.card-name');
-        modalTitle.textContent = name ? name.textContent : 'Position';
-        modalOverlay.classList.add('active');
+        openDetailModal(card);
       });
     }
 
