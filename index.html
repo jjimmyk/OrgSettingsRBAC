@@ -756,17 +756,8 @@
       align-items: center;
       gap: 10px;
       padding: 8px 10px;
-      cursor: pointer;
     }
 
-    .assign-user-item input[type="checkbox"],
-    .assign-user-item input[type="radio"] {
-      width: 15px;
-      height: 15px;
-      accent-color: #4f46e5;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
 
     .assign-user-expand {
       background: none;
@@ -792,14 +783,20 @@
 
     .assign-user-detail {
       display: none;
-      padding: 8px 14px 10px 35px;
+      flex-direction: column;
+      padding: 10px 14px 12px 46px;
       background: #f9fafb;
       border-top: 1px solid #f3f4f6;
-      gap: 18px;
+      gap: 10px;
     }
 
     .assign-user-detail.visible {
       display: flex;
+    }
+
+    .assign-detail-contact-row {
+      display: flex;
+      gap: 28px;
     }
 
     .assign-user-contact-item {
@@ -822,14 +819,374 @@
       color: #111827;
     }
 
-    .assign-list-header {
-      display: grid;
-      grid-template-columns: 25% 25% 50%;
-      padding: 4px 10px 4px 59px;
-      gap: 0;
+    .assign-detail-roles {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .assign-list-header > span {
+    .assign-roles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 22px;
+    }
+
+    .role-entry {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .role-subordinate-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #6b7280;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .role-subordinate-label input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      accent-color: #4f46e5;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .role-subordinate-label.checked {
+      color: #4f46e5;
+    }
+
+    .assign-roles-empty {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      font-style: italic;
+      line-height: 22px;
+    }
+
+    .role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 7px 3px 9px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 20px;
+      font-size: 0.72rem;
+    }
+
+    .role-tag-name {
+      font-weight: 600;
+      color: #3730a3;
+    }
+
+    .role-tag-sep {
+      color: #a5b4fc;
+      margin: 0 1px;
+    }
+
+    .role-tag-aor {
+      color: #6366f1;
+    }
+
+    .role-tag-remove {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #a5b4fc;
+      font-size: 0.9rem;
+      line-height: 1;
+      padding: 0 0 0 3px;
+      transition: color 0.1s;
+    }
+
+    .role-tag-remove:hover { color: #ef4444; }
+
+    .assign-roles-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .assign-role-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #4f46e5;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .assign-role-open-btn:hover { background: #e0e7ff; }
+
+    .assign-role-form {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+    }
+
+    /* ── Role custom dropdown ─────────────────────────── */
+    .role-select-wrapper {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .role-select-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      padding: 5px 9px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #374151;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .role-select-trigger span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .role-select-trigger:hover,
+    .role-select-trigger.open { border-color: #6366f1; }
+
+    .role-select-trigger svg { flex-shrink: 0; transition: transform 0.15s; }
+    .role-select-trigger.open svg { transform: rotate(180deg); }
+
+    .role-select-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 3px);
+      left: 0;
+      min-width: 100%;
+      width: max-content;
+      max-width: 340px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      z-index: 500;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .role-select-panel.open { display: block; }
+
+    .role-cb-option {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: #374151;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .role-cb-option:hover { background: #f5f3ff; }
+
+    .role-cb-option input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      accent-color: #4f46e5;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ── AOR Scope custom dropdown ────────────────────── */
+    .aor-scope-wrapper {
+      position: relative;
+    }
+
+    .aor-scope-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #374151;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s;
+      min-width: 160px;
+      justify-content: space-between;
+    }
+
+    .aor-scope-trigger:hover,
+    .aor-scope-trigger.open { border-color: #6366f1; }
+
+    .aor-scope-trigger svg { flex-shrink: 0; transition: transform 0.15s; }
+    .aor-scope-trigger.open svg { transform: rotate(180deg); }
+
+    .aor-scope-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      z-index: 500;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      min-width: 240px;
+      max-width: 300px;
+    }
+
+    .aor-scope-panel.open { display: block; }
+
+    /* ── AOR Tree ─────────────────────────────────────── */
+    .aor-tree {
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 4px 0;
+      border-radius: 8px;
+    }
+
+    .aor-node-row {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px 10px 3px 0;
+      min-height: 26px;
+    }
+
+    .aor-node-row:hover { background: #f5f3ff; }
+
+    .aor-node-toggle {
+      background: none;
+      border: none;
+      padding: 3px 4px;
+      cursor: pointer;
+      color: #9ca3af;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: color 0.12s;
+    }
+
+    .aor-node-toggle:hover { color: #4f46e5; }
+
+    .aor-node-toggle svg {
+      display: block;
+      transition: transform 0.15s;
+    }
+
+    .aor-node-toggle.open svg { transform: rotate(90deg); }
+
+    .aor-node-spacer {
+      width: 20px;
+      flex-shrink: 0;
+    }
+
+    .aor-node-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      flex: 1;
+    }
+
+    .aor-node-label input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      accent-color: #4f46e5;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .aor-node-text {
+      font-size: 0.78rem;
+      color: #374151;
+    }
+
+    .aor-type-area     { font-weight: 700; color: #111827; }
+    .aor-type-district { font-weight: 600; color: #1e3a5f; }
+    .aor-type-sector   { font-weight: 500; color: #374151; }
+    .aor-type-subunit  { font-weight: 400; color: #6b7280; font-size: 0.74rem; }
+
+    .aor-node-children { display: none; }
+    .aor-node-children.visible { display: block; }
+
+    .add-role-submit {
+      padding: 5px 13px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #fff;
+      background: #4f46e5;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .add-role-submit:hover { background: #4338ca; }
+
+    .assign-role-cancel-btn {
+      padding: 5px 11px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #374151;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .assign-role-cancel-btn:hover { background: #f3f4f6; }
+
+    .assign-list-header {
+      display: grid;
+      grid-template-columns: 28px 22% 13% 13% 17% 1fr;
+      padding: 4px 10px;
+      gap: 0;
+      align-items: center;
+    }
+
+    .assign-list-header-cb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .assign-list-header > span,
+    .assign-list-header > div {
       font-size: 0.68rem;
       font-weight: 700;
       color: #6b7280;
@@ -841,13 +1198,294 @@
       white-space: nowrap;
     }
 
+    .assign-list-header > div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      white-space: normal;
+      overflow: visible;
+    }
+
+    .header-filter-wrapper {
+      position: relative;
+    }
+
+    .header-filter-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      width: 100%;
+      padding: 3px 7px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #374151;
+      text-transform: none;
+      letter-spacing: 0;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .header-filter-trigger:hover,
+    .header-filter-trigger.open { border-color: #6366f1; }
+
+    .header-filter-trigger svg {
+      flex-shrink: 0;
+      transition: transform 0.15s;
+    }
+
+    .header-filter-trigger.open svg { transform: rotate(180deg); }
+
+    .header-filter-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      z-index: 600;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      min-width: 180px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 4px 0;
+    }
+
+    .header-filter-panel.open { display: block; }
+
+    .header-filter-option {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #374151;
+      text-transform: none;
+      letter-spacing: 0;
+      user-select: none;
+      transition: background 0.1s;
+    }
+
+    .header-filter-option:hover { background: #f5f3ff; }
+
+    .header-filter-option input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      accent-color: #4f46e5;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .header-filter-select-all {
+      font-weight: 600;
+      color: #111827;
+      border-bottom: 1px solid #f3f4f6;
+      margin-bottom: 2px;
+    }
+
     .assign-user-item-info {
       display: grid;
-      grid-template-columns: 25% 25% 50%;
-      align-items: center;
+      grid-template-columns: 28px 22% 13% 13% 17% 1fr;
+      align-items: start;
       flex: 1;
       min-width: 0;
     }
+
+    .assign-row-cb-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2px;
+    }
+
+    .assign-row-cb-cell input[type="checkbox"],
+    .assign-list-header-cb input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #4f46e5;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .bulk-actions-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0 8px 0;
+    }
+
+    .bulk-actions-bar.visible { display: flex; }
+
+    .bulk-assign-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fff;
+      background: #4f46e5;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .bulk-assign-btn:hover { background: #4338ca; }
+
+    .bulk-selected-count {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    /* ── Bulk Assign Roles modal ───────────────────────────────── */
+    .bulk-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 4000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bulk-modal-overlay.active { display: flex; }
+
+    .bulk-modal {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.22);
+      width: 870px;
+      max-width: 96vw;
+      height: 77vh;
+      max-height: 77vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .bulk-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid #e5e7eb;
+      flex-shrink: 0;
+    }
+
+    .bulk-modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 3px;
+    }
+
+    .bulk-modal-subtitle {
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin: 0;
+    }
+
+    .bulk-modal-close {
+      font-size: 1.3rem;
+      line-height: 1;
+      color: #9ca3af;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .bulk-modal-close:hover { color: #374151; }
+
+    .bulk-modal-members {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 14px 24px;
+      border-bottom: 1px solid #f3f4f6;
+      flex-shrink: 0;
+      max-height: 96px;
+      overflow-y: auto;
+    }
+
+    .bulk-member-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #4338ca;
+      background: #eef2ff;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .bulk-modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 24px;
+    }
+
+    .bulk-roles-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .bulk-roles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bulk-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 24px;
+      border-top: 1px solid #e5e7eb;
+      flex-shrink: 0;
+    }
+
+    .bulk-apply-btn {
+      padding: 8px 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+      background: #4f46e5;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .bulk-apply-btn:hover { background: #4338ca; }
+    .bulk-apply-btn:disabled { background: #a5b4fc; cursor: not-allowed; }
+
+    .bulk-dismiss-btn {
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #374151;
+      background: none;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .bulk-dismiss-btn:hover { background: #f9fafb; }
 
     .assign-user-item-info > span {
       min-width: 0;
@@ -857,15 +1495,99 @@
       padding-right: 12px;
     }
 
+    .assign-user-roles-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 2px 0;
+    }
+
+    .assign-user-item-member {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .assign-user-avatar {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e5e7eb;
+      border: 1px solid #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #9ca3af;
+    }
+
+    .assign-user-avatar svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .assign-user-member-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
     .assign-user-item-name {
       font-size: 0.82rem;
       font-weight: 600;
       color: #111827;
     }
 
+    .assign-user-member-email-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .assign-user-item-email {
+      font-size: 0.7rem;
+      color: #6b7280;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .copy-email-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #9ca3af;
+      border-radius: 3px;
+      transition: color 0.15s, background 0.15s;
+      line-height: 1;
+    }
+
+    .copy-email-btn:hover { color: #4f46e5; background: #eef2ff; }
+    .copy-email-btn.copied { color: #16a34a; }
+
     .assign-user-item-sub {
       font-size: 0.78rem;
       color: #111827;
+    }
+
+    .assign-user-item-phone {
+      font-size: 0.78rem;
+      color: #374151;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 12px;
     }
 
     .assign-user-item-aor {
@@ -930,6 +1652,101 @@
     }
 
     .assign-cancel-btn:hover { background: #f3f4f6; }
+
+    /* ── Assign Full Page ─────────────────────────────── */
+    #assign-full-page {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #f0f2f5;
+      z-index: 3000;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #assign-full-page.active {
+      display: flex;
+    }
+
+    .assign-page-topbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 28px;
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      flex-shrink: 0;
+    }
+
+    .assign-page-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #374151;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .assign-page-back-btn:hover {
+      background: #f3f4f6;
+      border-color: #9ca3af;
+    }
+
+    .assign-page-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .assign-page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 28px;
+      gap: 12px;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    #assign-full-page .assign-picker-header {
+      flex-shrink: 0;
+    }
+
+    #assign-full-page .assign-list-header {
+      flex-shrink: 0;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      padding: 8px 10px;
+    }
+
+    #assign-full-page .assign-list-header > span {
+      font-size: 0.72rem;
+    }
+
+    #assign-full-page .assign-user-list {
+      flex: 1;
+      max-height: none;
+      border-radius: 0 0 8px 8px;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    #assign-full-page .assign-picker-actions {
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
 
     /* ── Permissions ─────────────────────────────────── */
     .perm-group {
@@ -1485,22 +2302,6 @@
           <div class="modal-section-title">Assignees</div>
           <button class="assign-user-btn" id="assign-user-btn">+ Assign User</button>
         </div>
-        <div class="assign-user-picker" id="assign-user-picker">
-          <div class="assign-picker-header">
-            <span class="assign-selection-count" id="assign-selection-count">0 selected</span>
-            <input type="text" class="assign-search-input" id="assign-search-input" placeholder="Search by name, email, or AOR…" />
-          </div>
-          <div class="assign-list-header">
-            <span>Name</span>
-            <span>Home AOR</span>
-            <span>Assigned to Incident</span>
-          </div>
-          <div class="assign-user-list" id="assign-user-list"></div>
-          <div class="assign-picker-actions">
-            <button class="assign-confirm-btn" id="assign-confirm-btn">Send Activation Request</button>
-            <button class="assign-cancel-btn" id="assign-cancel-btn">Cancel</button>
-          </div>
-        </div>
         <div id="modal-assignees"></div>
       </div>
       <div class="modal-section">
@@ -1508,6 +2309,56 @@
         <div id="modal-permissions"></div>
       </div>
     </div>
+  </div>
+
+  <!-- Assign User Full Page -->
+  <div id="assign-full-page">
+    <div class="assign-page-topbar">
+      <span class="assign-page-title" id="assign-page-title">Assign User</span>
+    </div>
+    <div class="assign-page-body">
+      <div class="assign-picker-header">
+        <input type="text" class="assign-search-input" id="assign-search-input" placeholder="Search by name, email, or AOR…" />
+      </div>
+      <div class="bulk-actions-bar" id="bulk-actions-bar">
+        <button class="bulk-assign-btn" id="bulk-assign-btn" type="button">Bulk Assign Roles</button>
+        <span class="bulk-selected-count" id="bulk-selected-count"></span>
+      </div>
+      <div class="assign-list-header">
+        <div class="assign-list-header-cb">
+          <input type="checkbox" id="select-all-cb" title="Select all" />
+        </div>
+        <span>Member</span>
+        <span>Phone</span>
+        <div>
+          <span>Home AOR</span>
+          <div class="header-filter-wrapper">
+            <button class="header-filter-trigger" id="aor-filter-trigger" type="button">
+              <span id="aor-filter-label">All</span>
+              <svg width="10" height="7" viewBox="0 0 10 7" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="header-filter-panel" id="aor-filter-panel"></div>
+          </div>
+        </div>
+        <div>
+          <span>Assigned to Incident</span>
+          <div class="header-filter-wrapper">
+            <button class="header-filter-trigger" id="incident-filter-trigger" type="button">
+              <span id="incident-filter-label">All</span>
+              <svg width="10" height="7" viewBox="0 0 10 7" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="header-filter-panel" id="incident-filter-panel"></div>
+          </div>
+        </div>
+        <span>Roles</span>
+      </div>
+      <div class="assign-user-list" id="assign-user-list"></div>
+    </div>
+  </div>
+
+  <!-- Bulk Assign Roles modal -->
+  <div class="bulk-modal-overlay" id="bulk-modal-overlay">
+    <div class="bulk-modal" id="bulk-modal"></div>
   </div>
 
   <script>
@@ -2050,68 +2901,453 @@
       renderLeader(currentPositionName);
     });
 
-    const assignUserBtn       = document.getElementById('assign-user-btn');
-    const assignUserPicker    = document.getElementById('assign-user-picker');
-    const assignUserList      = document.getElementById('assign-user-list');
-    const assignSearchInput   = document.getElementById('assign-search-input');
-    const assignConfirmBtn    = document.getElementById('assign-confirm-btn');
-    const assignCancelBtn     = document.getElementById('assign-cancel-btn');
-    const assignSelectionCount = document.getElementById('assign-selection-count');
+    const assignUserBtn     = document.getElementById('assign-user-btn');
+    const assignFullPage    = document.getElementById('assign-full-page');
+    const assignPageTitle   = document.getElementById('assign-page-title');
+    const assignUserList    = document.getElementById('assign-user-list');
+    const assignSearchInput = document.getElementById('assign-search-input');
 
-    function updateSelectionCount() {
-      const n = assignUserList.querySelectorAll('input[type="checkbox"]:checked').length;
-      assignSelectionCount.textContent = n === 1 ? '1 selected' : `${n} selected`;
-    }
+    const pageHideEls = [
+      document.querySelector('h1'),
+      document.querySelector('.subtitle'),
+      document.getElementById('chart'),
+      document.querySelector('.top-actions'),
+    ];
 
     function hidePicker() {
-      assignUserPicker.classList.remove('visible');
-      assignUserList.innerHTML = '';
       assignSearchInput.value = '';
-      updateSelectionCount();
+      renderUserList(getAvailable(currentPositionName));
     }
 
     function renderUserList(users) {
       if (users.length === 0) {
         assignUserList.innerHTML = '<div class="assign-user-empty">No users found</div>';
+        updateBulkBar();
         return;
       }
       assignUserList.innerHTML = users.map(u => {
-        const isUnassigned = u.incident === 'Unassigned';
+        const isUnassigned  = u.incident === 'Unassigned';
         const incidentClass = isUnassigned ? 'unassigned' : 'assigned';
-        const safeEmail = u.email.replace(/[@.]/g, '_');
+        const isChecked     = selectedUsers.has(u.email) ? 'checked' : '';
         return `
         <div class="assign-user-item-wrap">
           <div class="assign-user-row">
-            <button class="assign-user-expand" type="button" data-detail="detail-${safeEmail}" aria-label="Show contact info">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4.5 2L9.5 7L4.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <label class="assign-user-item">
-              <input type="checkbox" value="${u.email}" />
+            <div class="assign-user-item">
               <div class="assign-user-item-info">
-                <span class="assign-user-item-name">${u.name}</span>
+                <div class="assign-row-cb-cell">
+                  <input type="checkbox" class="row-cb" data-email="${u.email}" ${isChecked} />
+                </div>
+                <div class="assign-user-item-member">
+                  <div class="assign-user-avatar">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="8" r="4" fill="#d1d5db"/>
+                      <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" fill="#d1d5db"/>
+                    </svg>
+                  </div>
+                  <div class="assign-user-member-text">
+                    <span class="assign-user-item-name">${u.name}</span>
+                    <div class="assign-user-member-email-row">
+                      <span class="assign-user-item-email">${u.email}</span>
+                      <button class="copy-email-btn" type="button" data-copy-email="${u.email}" title="Copy email">
+                        <svg width="11" height="11" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                          <path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <span class="assign-user-item-phone">${u.phone}</span>
                 <span class="assign-user-item-aor">${u.aor}</span>
                 <span class="assign-user-item-incident ${incidentClass}">${u.incident}</span>
+                <div class="assign-user-roles-cell" data-roles-email="${u.email}">${renderRolesCellContent(u.email)}</div>
               </div>
-            </label>
-          </div>
-          <div class="assign-user-detail" id="detail-${safeEmail}">
-            <div class="assign-user-contact-item">
-              <span class="assign-user-contact-label">Email</span>
-              <span class="assign-user-contact-value">${u.email}</span>
-            </div>
-            <div class="assign-user-contact-item">
-              <span class="assign-user-contact-label">Phone</span>
-              <span class="assign-user-contact-value">${u.phone}</span>
             </div>
           </div>
         </div>`;
       }).join('');
-      // Attach change listeners to update the counter
-      assignUserList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.addEventListener('change', updateSelectionCount);
+      updateBulkBar();
+    }
+
+    const AVAILABLE_ROLES = [
+      { name: 'Approval Authority',                          tooltip: 'Grants authority to approve any draft item, including Situation Reports, Map Layers, and Notifications.' },
+      { name: 'Send Incident Activation Request',            tooltip: 'Allows the user to send activation requests to personnel for an incident.' },
+      { name: 'Create Incident',                             tooltip: 'Allows the user to create a new incident within the system.' },
+      { name: 'Draft SITREP',                               tooltip: 'Allows the user to create and edit Situation Reports (SITREPs) for the incident.' },
+      { name: 'Approve/Reject SITREP',                      tooltip: 'Allows the user to approve or reject submitted Situation Reports.' },
+      { name: 'Draft Map Layer',                            tooltip: 'Allows the user to create and edit map layers within the incident workspace.' },
+      { name: 'Approve/Reject Map Layer',                   tooltip: 'Allows the user to approve or reject submitted map layers.' },
+      { name: 'Draft Notification',                         tooltip: 'Allows the user to draft and submit notifications to stakeholders.' },
+      { name: 'Approve/Reject Notification',                tooltip: 'Allows the user to approve or reject drafted notifications before they are sent.' },
+      { name: 'Edit Resources',                             tooltip: 'Allows the user to add, edit, and remove resources assigned to the incident.' },
+      { name: 'Edit Incident Settings',                     tooltip: 'Allows the user to modify global settings for the incident.' },
+      { name: 'Edit Organization Settings',                 tooltip: 'Allows the user to modify organization-level settings and configurations.' },
+      { name: 'Access PRATUS AI',                           tooltip: 'Grants the user access to the PRATUS AI assistant within the incident workspace.' },
+      { name: 'View Incident Workspace Approved Materials', tooltip: 'Allows the user to view the approved IAP and all other approved materials across all incidents.' },
+    ];
+
+    const AOR_TREE = [
+      { id: 'area-east', label: 'Eastern Area', type: 'area', children: [
+        { id: 'dist-east', label: 'District East', type: 'district', children: [
+          { id: 'sect-e1', label: 'Sector 1', type: 'sector', children: [
+            { id: 'sub-e1a', label: 'SubUnit Alpha', type: 'subunit' },
+            { id: 'sub-e1b', label: 'SubUnit Bravo', type: 'subunit' },
+          ]},
+          { id: 'sect-e2', label: 'Sector 2', type: 'sector', children: [
+            { id: 'sub-e2a', label: 'SubUnit Charlie', type: 'subunit' },
+            { id: 'sub-e2b', label: 'SubUnit Delta', type: 'subunit' },
+          ]},
+        ]},
+        { id: 'dist-northeast', label: 'District Northeast', type: 'district', children: [
+          { id: 'sect-ne1', label: 'Sector 1', type: 'sector', children: [
+            { id: 'sub-ne1a', label: 'SubUnit Echo', type: 'subunit' },
+            { id: 'sub-ne1b', label: 'SubUnit Foxtrot', type: 'subunit' },
+          ]},
+        ]},
+      ]},
+      { id: 'area-west', label: 'Western Area', type: 'area', children: [
+        { id: 'dist-west', label: 'District West', type: 'district', children: [
+          { id: 'sect-w1', label: 'Sector 1', type: 'sector', children: [
+            { id: 'sub-w1a', label: 'SubUnit Golf', type: 'subunit' },
+            { id: 'sub-w1b', label: 'SubUnit Hotel', type: 'subunit' },
+          ]},
+          { id: 'sect-w2', label: 'Sector 2', type: 'sector', children: [
+            { id: 'sub-w2a', label: 'SubUnit India', type: 'subunit' },
+          ]},
+        ]},
+        { id: 'dist-northwest', label: 'District Northwest', type: 'district', children: [
+          { id: 'sect-nw1', label: 'Sector 1', type: 'sector', children: [
+            { id: 'sub-nw1a', label: 'SubUnit Juliet', type: 'subunit' },
+            { id: 'sub-nw1b', label: 'SubUnit Kilo', type: 'subunit' },
+          ]},
+        ]},
+      ]},
+      { id: 'area-north', label: 'Northern Area', type: 'area', children: [
+        { id: 'dist-north', label: 'Northern District', type: 'district', children: [
+          { id: 'sect-n1', label: 'Sector 1', type: 'sector', children: [
+            { id: 'sub-n1a', label: 'SubUnit Lima', type: 'subunit' },
+            { id: 'sub-n1b', label: 'SubUnit Mike', type: 'subunit' },
+          ]},
+          { id: 'sect-n2', label: 'Sector 2', type: 'sector', children: [
+            { id: 'sub-n2a', label: 'SubUnit November', type: 'subunit' },
+          ]},
+        ]},
+      ]},
+      { id: 'area-south', label: 'Southern Area', type: 'area', children: [
+        { id: 'dist-south', label: 'Southern District', type: 'district', children: [
+          { id: 'sect-s1', label: 'Sector 1', type: 'sector', children: [
+            { id: 'sub-s1a', label: 'SubUnit Oscar', type: 'subunit' },
+            { id: 'sub-s1b', label: 'SubUnit Papa', type: 'subunit' },
+          ]},
+        ]},
+        { id: 'dist-coastal', label: 'Coastal District', type: 'district', children: [
+          { id: 'sect-c1', label: 'Sector 1', type: 'sector', children: [
+            { id: 'sub-c1a', label: 'SubUnit Quebec', type: 'subunit' },
+            { id: 'sub-c1b', label: 'SubUnit Romeo', type: 'subunit' },
+          ]},
+        ]},
+      ]},
+      { id: 'area-central', label: 'Central Area', type: 'area', children: [
+        { id: 'dist-central', label: 'Central Command', type: 'district', children: [
+          { id: 'sect-cc1', label: 'Sector 1', type: 'sector', children: [
+            { id: 'sub-cc1a', label: 'SubUnit Sierra', type: 'subunit' },
+            { id: 'sub-cc1b', label: 'SubUnit Tango', type: 'subunit' },
+          ]},
+        ]},
+        { id: 'dist-metro', label: 'Metro District', type: 'district', children: [
+          { id: 'sect-m1', label: 'Sector 1', type: 'sector', children: [
+            { id: 'sub-m1a', label: 'SubUnit Uniform', type: 'subunit' },
+            { id: 'sub-m1b', label: 'SubUnit Victor', type: 'subunit' },
+          ]},
+        ]},
+      ]},
+      { id: 'area-mountain', label: 'Mountain Area', type: 'area', children: [
+        { id: 'dist-mountain', label: 'Mountain District', type: 'district', children: [
+          { id: 'sect-mt1', label: 'Sector 1', type: 'sector', children: [
+            { id: 'sub-mt1a', label: 'SubUnit Whiskey', type: 'subunit' },
+            { id: 'sub-mt1b', label: 'SubUnit X-Ray', type: 'subunit' },
+          ]},
+        ]},
+      ]},
+    ];
+
+    function buildAorFlatMap(nodes, map = {}) {
+      nodes.forEach(n => {
+        map[n.id] = { label: n.label, type: n.type, childIds: (n.children || []).map(c => c.id) };
+        if (n.children) buildAorFlatMap(n.children, map);
       });
+      return map;
+    }
+    const aorFlatMap = buildAorFlatMap(AOR_TREE);
+
+    function getAllAorDescendants(id) {
+      const node = aorFlatMap[id];
+      if (!node || !node.childIds.length) return [];
+      return node.childIds.reduce((acc, cid) => { acc.push(cid, ...getAllAorDescendants(cid)); return acc; }, []);
+    }
+
+    const aorFormState = {}; // email → { expandedIds, checkedIds, formOpen, selectedRole }
+
+    function getAorFormState(email) {
+      if (!aorFormState[email]) {
+        aorFormState[email] = {
+          expandedIds:      new Set(AOR_TREE.map(n => n.id)),
+          checkedIds:       new Set(),
+          formOpen:         false,
+          aorDropdownOpen:  false,
+          roleDropdownOpen: false,
+          selectedRoleIds:  new Set(),
+        };
+      }
+      return aorFormState[email];
+    }
+
+    function renderAorTreeHtml(nodes, state, depth) {
+      return nodes.map(node => {
+        const expanded  = state.expandedIds.has(node.id);
+        const checked   = state.checkedIds.has(node.id);
+        const hasKids   = node.children && node.children.length > 0;
+        const pad       = 8 + depth * 18;
+        return `<div class="aor-node" data-aor-id="${node.id}">
+          <div class="aor-node-row" style="padding-left:${pad}px">
+            ${hasKids
+              ? `<button class="aor-node-toggle${expanded ? ' open' : ''}" type="button" data-aor-toggle="${node.id}">
+                   <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M4.5 2L9.5 7L4.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                 </button>`
+              : '<span class="aor-node-spacer"></span>'}
+            <label class="aor-node-label">
+              <input type="checkbox" class="aor-node-cb" data-aor-cb="${node.id}" ${checked ? 'checked' : ''} />
+              <span class="aor-node-text aor-type-${node.type}">${node.label}</span>
+            </label>
+          </div>
+          ${hasKids ? `<div class="aor-node-children${expanded ? ' visible' : ''}">${renderAorTreeHtml(node.children, state, depth + 1)}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    const userRoles = {};
+
+    function renderRolesCellContent(email) {
+      const roles  = userRoles[email] || [];
+      const state  = getAorFormState(email);
+      const nRoles = state.selectedRoleIds.size;
+      const roleTriggerLabel = nRoles === 0 ? 'Select role(s)…'
+        : nRoles === 1 ? [...state.selectedRoleIds][0]
+        : `${nRoles} roles selected`;
+      const roleCbsHtml = AVAILABLE_ROLES.map(r =>
+        `<label class="role-cb-option" data-role-email="${email}">
+           <input type="checkbox" class="role-cb" data-role-email="${email}" data-role-name="${r.name}"
+             ${state.selectedRoleIds.has(r.name) ? 'checked' : ''} />
+           ${r.name}
+         </label>`
+      ).join('');
+      const pills = roles.map((r, i) => {
+        const aorLabel  = r.aors.length === 0 ? 'No scope' : r.aors[0].label;
+        const subChecked = !!r.includeSubordinates;
+        return `<div class="role-entry">
+          <span class="role-tag">
+            <span class="role-tag-name">${r.role}</span>
+            <span class="role-tag-sep">·</span>
+            <span class="role-tag-aor">${aorLabel}</span>
+            <button class="role-tag-remove" data-email="${email}" data-idx="${i}" title="Remove">×</button>
+          </span>
+          <label class="role-subordinate-label${subChecked ? ' checked' : ''}">
+            <input type="checkbox" class="role-subordinate-cb" data-email="${email}" data-idx="${i}" ${subChecked ? 'checked' : ''} />
+            Include Subordinate AORs
+          </label>
+        </div>`;
+      }).join('');
+      return `
+        ${pills}
+        ${!state.formOpen ? `
+        <div>
+          <button class="assign-role-open-btn" type="button" data-open-form="${email}">+ Assign Role</button>
+        </div>` : ''}
+        ${state.formOpen ? `
+        <div class="assign-role-form">
+          <div class="role-select-wrapper">
+            <button class="role-select-trigger${state.roleDropdownOpen ? ' open' : ''}" type="button" data-role-trigger="${email}">
+              <span>${roleTriggerLabel}</span>
+              <svg width="10" height="7" viewBox="0 0 10 7" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="role-select-panel${state.roleDropdownOpen ? ' open' : ''}" data-role-panel="${email}">
+              ${roleCbsHtml}
+            </div>
+          </div>
+          <div class="aor-scope-wrapper">
+            <button class="aor-scope-trigger${state.aorDropdownOpen ? ' open' : ''}" type="button" data-aor-trigger="${email}">
+              <span>${state.checkedIds.size === 0 ? 'Select AOR scope…' : `${state.checkedIds.size} AOR${state.checkedIds.size > 1 ? 's' : ''} selected`}</span>
+              <svg width="12" height="12" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="aor-scope-panel${state.aorDropdownOpen ? ' open' : ''}">
+              <div class="aor-tree" data-tree-email="${email}">${renderAorTreeHtml(AOR_TREE, state, 0)}</div>
+            </div>
+          </div>
+          <button class="add-role-submit" type="button" data-email="${email}">Add</button>
+          <button class="assign-role-cancel-btn" type="button" data-cancel-form="${email}">Cancel</button>
+        </div>` : ''}`;
+    }
+
+    function refreshRolesCell(email) {
+      const cell = assignUserList.querySelector(`.assign-user-roles-cell[data-roles-email="${email}"]`);
+      if (cell) cell.innerHTML = renderRolesCellContent(email);
+    }
+
+    // ── Bulk Assign Roles modal ──────────────────────────────────
+    const bulkFormState = {
+      expandedIds:      new Set(AOR_TREE.map(n => n.id)),
+      checkedIds:       new Set(),
+      formOpen:         false,
+      aorDropdownOpen:  false,
+      roleDropdownOpen: false,
+      selectedRoleIds:  new Set(),
+      pendingRoles:     [],
+    };
+
+    function renderBulkModalContent() {
+      const emails  = [...selectedUsers];
+      const n       = emails.length;
+      const members = emails.map(email => {
+        const u = userRoster.find(u => u.email === email);
+        return u ? u.name : email;
+      });
+
+      const bulkNRoles = bulkFormState.selectedRoleIds.size;
+      const bulkRoleTriggerLabel = bulkNRoles === 0 ? 'Select role(s)…'
+        : bulkNRoles === 1 ? [...bulkFormState.selectedRoleIds][0]
+        : `${bulkNRoles} roles selected`;
+      const bulkRoleCbsHtml = AVAILABLE_ROLES.map(r =>
+        `<label class="role-cb-option">
+           <input type="checkbox" class="bulk-role-cb" data-role-name="${r.name}"
+             ${bulkFormState.selectedRoleIds.has(r.name) ? 'checked' : ''} />
+           ${r.name}
+         </label>`
+      ).join('');
+
+      const pendingPills = bulkFormState.pendingRoles.map((r, i) => {
+        const aorLabel = r.aors.length === 0 ? 'No scope' : r.aors[0].label;
+        const subChecked = !!r.includeSubordinates;
+        return `<div class="role-entry">
+          <span class="role-tag">
+            <span class="role-tag-name">${r.role}</span>
+            <span class="role-tag-sep">·</span>
+            <span class="role-tag-aor">${aorLabel}</span>
+            <button class="role-tag-remove" data-bulk-remove="${i}" title="Remove">×</button>
+          </span>
+          <label class="role-subordinate-label${subChecked ? ' checked' : ''}">
+            <input type="checkbox" class="bulk-role-sub-cb" data-bulk-idx="${i}" ${subChecked ? 'checked' : ''} />
+            Include Subordinate AORs
+          </label>
+        </div>`;
+      }).join('');
+
+      return `
+        <div class="bulk-modal-header">
+          <div>
+            <h3 class="bulk-modal-title">Bulk Assign Roles</h3>
+            <p class="bulk-modal-subtitle">Assigning to ${n} member${n !== 1 ? 's' : ''}</p>
+          </div>
+          <button class="bulk-modal-close" id="bulk-modal-close" type="button">×</button>
+        </div>
+        <div class="bulk-modal-members">
+          ${members.map(name => `<span class="bulk-member-chip">${name}</span>`).join('')}
+        </div>
+        <div class="bulk-modal-body">
+          <div class="bulk-roles-label">Roles to assign</div>
+          <div class="bulk-roles-list">${pendingPills}</div>
+          ${!bulkFormState.formOpen ? `
+          <div>
+            <button class="assign-role-open-btn" type="button" id="bulk-open-form-btn">+ Assign Role</button>
+          </div>` : ''}
+          ${bulkFormState.formOpen ? `
+          <div class="assign-role-form">
+            <div class="role-select-wrapper">
+              <button class="role-select-trigger${bulkFormState.roleDropdownOpen ? ' open' : ''}" type="button" id="bulk-role-dropdown-trigger">
+                <span>${bulkRoleTriggerLabel}</span>
+                <svg width="10" height="7" viewBox="0 0 10 7" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="role-select-panel${bulkFormState.roleDropdownOpen ? ' open' : ''}" id="bulk-role-panel">
+                ${bulkRoleCbsHtml}
+              </div>
+            </div>
+            <div class="aor-scope-wrapper">
+              <button class="aor-scope-trigger${bulkFormState.aorDropdownOpen ? ' open' : ''}" type="button" id="bulk-aor-trigger">
+                <span>${bulkFormState.checkedIds.size === 0 ? 'Select AOR scope…' : `${bulkFormState.checkedIds.size} AOR${bulkFormState.checkedIds.size > 1 ? 's' : ''} selected`}</span>
+                <svg width="12" height="12" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="aor-scope-panel${bulkFormState.aorDropdownOpen ? ' open' : ''}">
+                <div class="aor-tree" data-tree-bulk="true">${renderAorTreeHtml(AOR_TREE, bulkFormState, 0)}</div>
+              </div>
+            </div>
+            <button class="add-role-submit" type="button" id="bulk-add-role-btn">Add</button>
+            <button class="assign-role-cancel-btn" type="button" id="bulk-cancel-form-btn">Cancel</button>
+          </div>` : ''}
+        </div>
+        <div class="bulk-modal-footer">
+          <button class="bulk-dismiss-btn" type="button" id="bulk-dismiss-btn">Cancel</button>
+          <button class="bulk-apply-btn" type="button" id="bulk-apply-btn"
+            ${bulkFormState.pendingRoles.length === 0 ? 'disabled' : ''}>
+            Apply to ${n} Member${n !== 1 ? 's' : ''}
+          </button>
+        </div>`;
+    }
+
+    function refreshBulkModal() {
+      const modal = document.getElementById('bulk-modal');
+      if (modal) modal.innerHTML = renderBulkModalContent();
+    }
+
+    function openBulkModal() {
+      bulkFormState.expandedIds      = new Set(AOR_TREE.map(n => n.id));
+      bulkFormState.checkedIds       = new Set();
+      bulkFormState.formOpen         = false;
+      bulkFormState.aorDropdownOpen  = false;
+      bulkFormState.roleDropdownOpen = false;
+      bulkFormState.selectedRoleIds  = new Set();
+      bulkFormState.pendingRoles     = [];
+      refreshBulkModal();
+      document.getElementById('bulk-modal-overlay').classList.add('active');
+    }
+
+    function closeBulkModal() {
+      document.getElementById('bulk-modal-overlay').classList.remove('active');
+    }
+
+    function populateDetailSection(email, el) {
+      const user = userRoster.find(u => u.email === email);
+      if (!user) return;
+      el.innerHTML = `
+        <div class="assign-detail-contact-row">
+          <div class="assign-user-contact-item">
+            <span class="assign-user-contact-label">Email</span>
+            <span class="assign-user-contact-value">${user.email}</span>
+          </div>
+          <div class="assign-user-contact-item">
+            <span class="assign-user-contact-label">Phone</span>
+            <span class="assign-user-contact-value">${user.phone}</span>
+          </div>
+        </div>`;
+    }
+
+    const selectedAorFilters      = new Set();
+    const selectedIncidentFilters = new Set();
+    const selectedUsers           = new Set();
+
+    function updateBulkBar() {
+      const bar      = document.getElementById('bulk-actions-bar');
+      const countEl  = document.getElementById('bulk-selected-count');
+      const selectAllCb = document.getElementById('select-all-cb');
+      const n = selectedUsers.size;
+      bar.classList.toggle('visible', n > 0);
+      if (countEl) countEl.textContent = n === 1 ? '1 member selected' : `${n} members selected`;
+
+      // Sync header checkbox state
+      if (selectAllCb) {
+        const rowCbs = assignUserList.querySelectorAll('.row-cb');
+        const total  = rowCbs.length;
+        selectAllCb.indeterminate = n > 0 && n < total;
+        selectAllCb.checked       = total > 0 && n === total;
+      }
     }
 
     function getAvailable(positionName) {
@@ -2119,62 +3355,536 @@
       return userRoster.filter(u => !assigned.has(u.email));
     }
 
+    function applyFilters() {
+      const q = assignSearchInput.value.toLowerCase();
+      const filtered = getAvailable(currentPositionName).filter(u =>
+        selectedAorFilters.has(u.aor) &&
+        selectedIncidentFilters.has(u.incident) &&
+        (!q || u.name.toLowerCase().includes(q) ||
+               u.email.toLowerCase().includes(q) ||
+               u.aor.toLowerCase().includes(q))
+      );
+      renderUserList(filtered);
+    }
+
+    function getUniqueAors() {
+      return [...new Set(userRoster.map(u => u.aor))].sort();
+    }
+
+    function getUniqueIncidents() {
+      return [...new Set(userRoster.map(u => u.incident))].sort();
+    }
+
+    function updateAorFilterLabel() {
+      const label = document.getElementById('aor-filter-label');
+      if (!label) return;
+      const total = getUniqueAors().length;
+      label.textContent = selectedAorFilters.size === total ? 'All'
+        : selectedAorFilters.size === 0 ? 'None'
+        : `${selectedAorFilters.size} selected`;
+    }
+
+    function buildAorFilterPanel() {
+      const panel = document.getElementById('aor-filter-panel');
+      if (!panel) return;
+      const uniqueAors = getUniqueAors();
+      selectedAorFilters.clear();
+      uniqueAors.forEach(a => selectedAorFilters.add(a));
+      panel.innerHTML = `
+        <label class="header-filter-option header-filter-select-all">
+          <input type="checkbox" id="aor-filter-select-all" checked />
+          Select All
+        </label>
+        ${uniqueAors.map(aor => `
+        <label class="header-filter-option">
+          <input type="checkbox" data-aor-filter="${aor}" checked />
+          ${aor}
+        </label>`).join('')}`;
+    }
+
+    function updateIncidentFilterLabel() {
+      const label = document.getElementById('incident-filter-label');
+      if (!label) return;
+      const total = getUniqueIncidents().length;
+      label.textContent = selectedIncidentFilters.size === total ? 'All'
+        : selectedIncidentFilters.size === 0 ? 'None'
+        : `${selectedIncidentFilters.size} selected`;
+    }
+
+    function buildIncidentFilterPanel() {
+      const panel = document.getElementById('incident-filter-panel');
+      if (!panel) return;
+      const uniqueIncidents = getUniqueIncidents();
+      selectedIncidentFilters.clear();
+      uniqueIncidents.forEach(i => selectedIncidentFilters.add(i));
+      panel.innerHTML = `
+        <label class="header-filter-option header-filter-select-all">
+          <input type="checkbox" id="incident-filter-select-all" checked />
+          Select All
+        </label>
+        ${uniqueIncidents.map(incident => `
+        <label class="header-filter-option">
+          <input type="checkbox" data-incident-filter="${incident}" checked />
+          ${incident}
+        </label>`).join('')}`;
+    }
+
     function showPicker(positionName) {
       assignSearchInput.value = '';
-      updateSelectionCount();
+      selectedAorFilters.clear();
+      buildAorFilterPanel();
+      updateAorFilterLabel();
+      buildIncidentFilterPanel();
+      updateIncidentFilterLabel();
       renderUserList(getAvailable(positionName));
-      assignUserPicker.classList.add('visible');
+      assignPageTitle.textContent = `${positionName} — Assign User`;
+      modalOverlay.classList.remove('active');
+      pageHideEls.forEach(el => { if (el) el.style.display = 'none'; });
+      assignFullPage.classList.add('active');
     }
 
     assignUserList.addEventListener('click', e => {
-      const btn = e.target.closest('.assign-user-expand');
-      if (!btn) return;
-      e.preventDefault();
-      const detail = document.getElementById(btn.dataset.detail);
-      if (!detail) return;
-      const isOpen = detail.classList.toggle('visible');
-      btn.classList.toggle('open', isOpen);
+      // Roles cell: handle all interactions without bubbling to row-expand
+      if (e.target.closest('.assign-user-roles-cell')) {
+
+        // Toggle assign-role form open/closed
+        const openFormBtn = e.target.closest('[data-open-form]');
+        if (openFormBtn) {
+          const email = openFormBtn.dataset.openForm;
+          const state = getAorFormState(email);
+          state.formOpen = !state.formOpen;
+          if (!state.formOpen) { state.checkedIds.clear(); state.aorDropdownOpen = false; }
+          refreshRolesCell(email);
+          return;
+        }
+
+        // Cancel form
+        const cancelFormBtn = e.target.closest('[data-cancel-form]');
+        if (cancelFormBtn) {
+          const email = cancelFormBtn.dataset.cancelForm;
+          const state = getAorFormState(email);
+          state.formOpen = false;
+          state.checkedIds.clear();
+          state.aorDropdownOpen = false;
+          refreshRolesCell(email);
+          return;
+        }
+
+        // Role dropdown trigger
+        const roleTrigger = e.target.closest('[data-role-trigger]');
+        if (roleTrigger) {
+          const email = roleTrigger.dataset.roleTrigger;
+          const state = getAorFormState(email);
+          state.roleDropdownOpen = !state.roleDropdownOpen;
+          roleTrigger.classList.toggle('open', state.roleDropdownOpen);
+          const panel = roleTrigger.nextElementSibling;
+          if (panel) panel.classList.toggle('open', state.roleDropdownOpen);
+          return;
+        }
+
+        // AOR scope dropdown trigger
+        const aorTrigger = e.target.closest('[data-aor-trigger]');
+        if (aorTrigger) {
+          const email = aorTrigger.dataset.aorTrigger;
+          const state = getAorFormState(email);
+          state.aorDropdownOpen = !state.aorDropdownOpen;
+          aorTrigger.classList.toggle('open', state.aorDropdownOpen);
+          const panel = aorTrigger.nextElementSibling;
+          if (panel) panel.classList.toggle('open', state.aorDropdownOpen);
+          return;
+        }
+
+        // AOR tree node expand/collapse
+        const aorToggle = e.target.closest('[data-aor-toggle]');
+        if (aorToggle) {
+          const nodeId  = aorToggle.dataset.aorToggle;
+          const treeEl  = aorToggle.closest('[data-tree-email]');
+          if (!treeEl) return;
+          const state   = getAorFormState(treeEl.dataset.treeEmail);
+          const nowOpen = !state.expandedIds.has(nodeId);
+          nowOpen ? state.expandedIds.add(nodeId) : state.expandedIds.delete(nodeId);
+          aorToggle.classList.toggle('open', nowOpen);
+          const nodeEl     = aorToggle.closest('.aor-node');
+          const childrenEl = nodeEl && nodeEl.querySelector(':scope > .aor-node-children');
+          if (childrenEl) childrenEl.classList.toggle('visible', nowOpen);
+          return;
+        }
+
+        // Save a role assignment
+        const addBtn = e.target.closest('.add-role-submit');
+        if (addBtn) {
+          const email = addBtn.dataset.email;
+          const state = getAorFormState(email);
+          if (state.selectedRoleIds.size === 0) return;
+          const aors  = Array.from(state.checkedIds).map(id => ({ id, label: aorFlatMap[id]?.label || id, type: aorFlatMap[id]?.type || 'subunit' }));
+          if (!userRoles[email]) userRoles[email] = [];
+          state.selectedRoleIds.forEach(roleName => {
+            if (aors.length === 0) {
+              userRoles[email].push({ role: roleName, aors: [], includeSubordinates: false });
+            } else {
+              aors.forEach(aor =>
+                userRoles[email].push({ role: roleName, aors: [aor], includeSubordinates: false })
+              );
+            }
+          });
+          state.checkedIds.clear();
+          state.selectedRoleIds.clear();
+          state.formOpen = false;
+          state.aorDropdownOpen = false;
+          state.roleDropdownOpen = false;
+          refreshRolesCell(email);
+          return;
+        }
+
+        // Remove a role tag
+        const removeBtn = e.target.closest('.role-tag-remove');
+        if (removeBtn) {
+          const { email, idx } = removeBtn.dataset;
+          if (userRoles[email]) userRoles[email].splice(parseInt(idx), 1);
+          refreshRolesCell(email);
+          return;
+        }
+
+        // Anything else in the roles cell — don't expand row
+        return;
+      }
+
+
     });
 
-    assignSearchInput.addEventListener('input', () => {
-      const q = assignSearchInput.value.toLowerCase();
-      const filtered = getAvailable(currentPositionName).filter(u =>
-        !q ||
-        u.name.toLowerCase().includes(q) ||
-        u.email.toLowerCase().includes(q) ||
-        u.aor.toLowerCase().includes(q)
-      );
-      renderUserList(filtered);
-    });
-
-    assignUserBtn.addEventListener('click', () => {
-      if (assignUserPicker.classList.contains('visible')) {
-        hidePicker();
-      } else {
-        showPicker(currentPositionName);
+    // Role checkbox changes (single-user)
+    assignUserList.addEventListener('change', e => {
+      const roleCb = e.target.closest('.role-cb');
+      if (roleCb) {
+        const email    = roleCb.dataset.roleEmail;
+        const roleName = roleCb.dataset.roleName;
+        const state    = getAorFormState(email);
+        roleCb.checked ? state.selectedRoleIds.add(roleName) : state.selectedRoleIds.delete(roleName);
+        // Update trigger label without re-rendering
+        const cell    = roleCb.closest('.assign-user-roles-cell');
+        const trigger = cell && cell.querySelector(`[data-role-trigger="${email}"] span`);
+        if (trigger) {
+          const n = state.selectedRoleIds.size;
+          trigger.textContent = n === 0 ? 'Select role(s)…'
+            : n === 1 ? [...state.selectedRoleIds][0]
+            : `${n} roles selected`;
+        }
+        return;
       }
     });
 
-    assignCancelBtn.addEventListener('click', hidePicker);
+    // AOR checkbox changes
+    assignUserList.addEventListener('change', e => {
+      const aorCb = e.target.closest('.aor-node-cb');
+      if (aorCb) {
+        const nodeId  = aorCb.dataset.aorCb;
+        const treeEl  = aorCb.closest('[data-tree-email]');
+        if (!treeEl) return;
+        const email   = treeEl.dataset.treeEmail;
+        const state   = getAorFormState(email);
+        if (aorCb.checked) {
+          state.checkedIds.add(nodeId);
+        } else {
+          state.checkedIds.delete(nodeId);
+        }
+        // Update trigger button label without closing the dropdown
+        const rolesCell = aorCb.closest('.assign-user-roles-cell');
+        const trigger   = rolesCell && rolesCell.querySelector(`[data-aor-trigger="${email}"] span`);
+        if (trigger) {
+          const n = state.checkedIds.size;
+          trigger.textContent = n === 0 ? 'Select AOR scope…' : `${n} AOR${n > 1 ? 's' : ''} selected`;
+        }
+        return;
+      }
 
-    assignConfirmBtn.addEventListener('click', () => {
-      const checked = Array.from(
-        assignUserList.querySelectorAll('input[type="checkbox"]:checked')
-      ).map(cb => cb.value);
-      if (checked.length === 0) return;
-      if (!assigneeData[currentPositionName]) assigneeData[currentPositionName] = [];
-      checked.forEach(email => {
-        const user = userRoster.find(u => u.email === email);
-        if (!user) return;
-        assigneeData[currentPositionName].push({
-          n:   user.name,
-          e:   user.email,
-          act: 'Pending',    act_ts: new Date().toISOString(),
-          chk: 'Demobilized', chk_ts: new Date().toISOString(),
-          sgn: 'Signed-Out',  sgn_ts: new Date().toISOString(),
-        });
+      // Include Subordinate AORs toggle
+      const subCb = e.target.closest('.role-subordinate-cb');
+      if (subCb) {
+        const { email, idx } = subCb.dataset;
+        const role = (userRoles[email] || [])[parseInt(idx)];
+        if (role) {
+          role.includeSubordinates = subCb.checked;
+          const label = subCb.closest('.role-subordinate-label');
+          if (label) label.classList.toggle('checked', subCb.checked);
+        }
+        return;
+      }
+
+    });
+
+    assignSearchInput.addEventListener('input', applyFilters);
+
+    // Copy email button
+    assignUserList.addEventListener('click', e => {
+      const btn = e.target.closest('[data-copy-email]');
+      if (!btn) return;
+      e.stopPropagation();
+      navigator.clipboard.writeText(btn.dataset.copyEmail).then(() => {
+        btn.classList.add('copied');
+        const original = btn.innerHTML;
+        btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = original; }, 1500);
       });
-      renderAssignees(currentPositionName);
+    });
+
+    // Row checkboxes (event delegation)
+    assignUserList.addEventListener('change', e => {
+      const cb = e.target.closest('.row-cb');
+      if (!cb) return;
+      cb.checked ? selectedUsers.add(cb.dataset.email) : selectedUsers.delete(cb.dataset.email);
+      updateBulkBar();
+    });
+
+    // Select-all header checkbox
+    document.getElementById('select-all-cb').addEventListener('change', e => {
+      const rowCbs = assignUserList.querySelectorAll('.row-cb');
+      rowCbs.forEach(cb => {
+        cb.checked = e.target.checked;
+        e.target.checked ? selectedUsers.add(cb.dataset.email) : selectedUsers.delete(cb.dataset.email);
+      });
+      updateBulkBar();
+    });
+
+    document.getElementById('aor-filter-trigger').addEventListener('click', () => {
+      const trigger = document.getElementById('aor-filter-trigger');
+      const panel   = document.getElementById('aor-filter-panel');
+      const isOpen  = panel.classList.toggle('open');
+      trigger.classList.toggle('open', isOpen);
+    });
+
+    document.getElementById('aor-filter-panel').addEventListener('change', e => {
+      const panel = document.getElementById('aor-filter-panel');
+
+      // Select All toggle
+      if (e.target.id === 'aor-filter-select-all') {
+        const individualCbs = panel.querySelectorAll('[data-aor-filter]');
+        if (e.target.checked) {
+          individualCbs.forEach(cb => { cb.checked = true; selectedAorFilters.add(cb.dataset.aorFilter); });
+        } else {
+          individualCbs.forEach(cb => { cb.checked = false; selectedAorFilters.delete(cb.dataset.aorFilter); });
+        }
+        updateAorFilterLabel();
+        applyFilters();
+        return;
+      }
+
+      // Individual AOR checkbox
+      const cb = e.target.closest('[data-aor-filter]');
+      if (!cb) return;
+      cb.checked ? selectedAorFilters.add(cb.dataset.aorFilter) : selectedAorFilters.delete(cb.dataset.aorFilter);
+
+      // Sync Select All state
+      const allCbs = panel.querySelectorAll('[data-aor-filter]');
+      const selectAllCb = document.getElementById('aor-filter-select-all');
+      if (selectAllCb) selectAllCb.checked = Array.from(allCbs).every(c => c.checked);
+
+      updateAorFilterLabel();
+      applyFilters();
+    });
+
+    document.getElementById('incident-filter-trigger').addEventListener('click', () => {
+      const trigger = document.getElementById('incident-filter-trigger');
+      const panel   = document.getElementById('incident-filter-panel');
+      const isOpen  = panel.classList.toggle('open');
+      trigger.classList.toggle('open', isOpen);
+    });
+
+    document.getElementById('incident-filter-panel').addEventListener('change', e => {
+      const panel = document.getElementById('incident-filter-panel');
+
+      // Select All toggle
+      if (e.target.id === 'incident-filter-select-all') {
+        const individualCbs = panel.querySelectorAll('[data-incident-filter]');
+        if (e.target.checked) {
+          individualCbs.forEach(cb => { cb.checked = true; selectedIncidentFilters.add(cb.dataset.incidentFilter); });
+        } else {
+          individualCbs.forEach(cb => { cb.checked = false; selectedIncidentFilters.delete(cb.dataset.incidentFilter); });
+        }
+        updateIncidentFilterLabel();
+        applyFilters();
+        return;
+      }
+
+      // Individual incident checkbox
+      const cb = e.target.closest('[data-incident-filter]');
+      if (!cb) return;
+      cb.checked ? selectedIncidentFilters.add(cb.dataset.incidentFilter) : selectedIncidentFilters.delete(cb.dataset.incidentFilter);
+
+      // Sync Select All state
+      const allCbs = panel.querySelectorAll('[data-incident-filter]');
+      const selectAllCb = document.getElementById('incident-filter-select-all');
+      if (selectAllCb) selectAllCb.checked = Array.from(allCbs).every(c => c.checked);
+
+      updateIncidentFilterLabel();
+      applyFilters();
+    });
+
+    document.addEventListener('click', e => {
+      const wrapper = e.target.closest('.header-filter-wrapper');
+      if (!wrapper) {
+        document.getElementById('aor-filter-panel').classList.remove('open');
+        document.getElementById('aor-filter-trigger').classList.remove('open');
+        document.getElementById('incident-filter-panel').classList.remove('open');
+        document.getElementById('incident-filter-trigger').classList.remove('open');
+      }
+    });
+
+    assignUserBtn.addEventListener('click', () => {
+      showPicker(currentPositionName);
+    });
+
+    document.getElementById('bulk-assign-btn').addEventListener('click', openBulkModal);
+
+    document.getElementById('bulk-modal-overlay').addEventListener('click', e => {
+      // Close on backdrop click
+      if (e.target === document.getElementById('bulk-modal-overlay')) {
+        closeBulkModal(); return;
+      }
+
+      // Close button
+      if (e.target.closest('#bulk-modal-close')) {
+        closeBulkModal(); return;
+      }
+
+      // Cancel / dismiss
+      if (e.target.closest('#bulk-dismiss-btn')) {
+        closeBulkModal(); return;
+      }
+
+      // Open role form
+      if (e.target.closest('#bulk-open-form-btn')) {
+        bulkFormState.formOpen = true;
+        refreshBulkModal(); return;
+      }
+
+      // Cancel role form
+      if (e.target.closest('#bulk-cancel-form-btn')) {
+        bulkFormState.formOpen = false;
+        bulkFormState.checkedIds.clear();
+        bulkFormState.aorDropdownOpen = false;
+        refreshBulkModal(); return;
+      }
+
+      // Role dropdown trigger
+      if (e.target.closest('#bulk-role-dropdown-trigger')) {
+        bulkFormState.roleDropdownOpen = !bulkFormState.roleDropdownOpen;
+        const trigger = document.getElementById('bulk-role-dropdown-trigger');
+        const panel   = document.getElementById('bulk-role-panel');
+        if (trigger) trigger.classList.toggle('open', bulkFormState.roleDropdownOpen);
+        if (panel)   panel.classList.toggle('open', bulkFormState.roleDropdownOpen);
+        return;
+      }
+
+      // AOR scope trigger toggle
+      if (e.target.closest('#bulk-aor-trigger')) {
+        bulkFormState.aorDropdownOpen = !bulkFormState.aorDropdownOpen;
+        refreshBulkModal(); return;
+      }
+
+      // AOR tree expand/collapse
+      const aorToggle = e.target.closest('[data-aor-toggle]');
+      if (aorToggle && aorToggle.closest('[data-tree-bulk]')) {
+        const nodeId  = aorToggle.dataset.aorToggle;
+        const nowOpen = !bulkFormState.expandedIds.has(nodeId);
+        nowOpen ? bulkFormState.expandedIds.add(nodeId) : bulkFormState.expandedIds.delete(nodeId);
+        // Toggle DOM directly to avoid full re-render (preserves scroll)
+        aorToggle.classList.toggle('open', nowOpen);
+        const nodeEl     = aorToggle.closest('.aor-node');
+        const childrenEl = nodeEl && nodeEl.querySelector(':scope > .aor-node-children');
+        if (childrenEl) childrenEl.classList.toggle('visible', nowOpen);
+        return;
+      }
+
+      // Add pending role
+      if (e.target.closest('#bulk-add-role-btn')) {
+        if (bulkFormState.selectedRoleIds.size === 0) return;
+        const aors  = Array.from(bulkFormState.checkedIds).map(id => ({
+          id, label: aorFlatMap[id]?.label || id, type: aorFlatMap[id]?.type || 'subunit'
+        }));
+        bulkFormState.selectedRoleIds.forEach(roleName => {
+          if (aors.length === 0) {
+            bulkFormState.pendingRoles.push({ role: roleName, aors: [], includeSubordinates: false });
+          } else {
+            aors.forEach(aor =>
+              bulkFormState.pendingRoles.push({ role: roleName, aors: [aor], includeSubordinates: false })
+            );
+          }
+        });
+        bulkFormState.checkedIds.clear();
+        bulkFormState.selectedRoleIds.clear();
+        bulkFormState.formOpen         = false;
+        bulkFormState.aorDropdownOpen  = false;
+        bulkFormState.roleDropdownOpen = false;
+        refreshBulkModal(); return;
+      }
+
+      // Remove a pending role
+      const removeBtn = e.target.closest('[data-bulk-remove]');
+      if (removeBtn) {
+        bulkFormState.pendingRoles.splice(parseInt(removeBtn.dataset.bulkRemove), 1);
+        refreshBulkModal(); return;
+      }
+
+      // Apply roles to all selected users
+      if (e.target.closest('#bulk-apply-btn')) {
+        if (bulkFormState.pendingRoles.length === 0) return;
+        selectedUsers.forEach(email => {
+          if (!userRoles[email]) userRoles[email] = [];
+          bulkFormState.pendingRoles.forEach(r =>
+            userRoles[email].push({ role: r.role, aors: [...r.aors], includeSubordinates: r.includeSubordinates })
+          );
+          refreshRolesCell(email);
+        });
+        closeBulkModal(); return;
+      }
+    });
+
+    document.getElementById('bulk-modal-overlay').addEventListener('change', e => {
+      // Role checkboxes
+      const bulkRoleCb = e.target.closest('.bulk-role-cb');
+      if (bulkRoleCb) {
+        const roleName = bulkRoleCb.dataset.roleName;
+        bulkRoleCb.checked
+          ? bulkFormState.selectedRoleIds.add(roleName)
+          : bulkFormState.selectedRoleIds.delete(roleName);
+        // Update trigger label without re-rendering
+        const trigger = document.querySelector('#bulk-role-dropdown-trigger span');
+        if (trigger) {
+          const n = bulkFormState.selectedRoleIds.size;
+          trigger.textContent = n === 0 ? 'Select role(s)…'
+            : n === 1 ? [...bulkFormState.selectedRoleIds][0]
+            : `${n} roles selected`;
+        }
+        return;
+      }
+
+      // AOR checkbox inside bulk tree
+      const aorCb = e.target.closest('.aor-node-cb');
+      if (aorCb && aorCb.closest('[data-tree-bulk]')) {
+        const nodeId = aorCb.dataset.aorCb;
+        aorCb.checked ? bulkFormState.checkedIds.add(nodeId) : bulkFormState.checkedIds.delete(nodeId);
+        // Update trigger label without full re-render
+        const trigger = document.querySelector('#bulk-aor-trigger span');
+        if (trigger) {
+          const n = bulkFormState.checkedIds.size;
+          trigger.textContent = n === 0 ? 'Select AOR scope…' : `${n} AOR${n > 1 ? 's' : ''} selected`;
+        }
+        return;
+      }
+
+      // Include Subordinate AORs
+      const subCb = e.target.closest('.bulk-role-sub-cb');
+      if (subCb) {
+        const idx  = parseInt(subCb.dataset.bulkIdx);
+        const role = bulkFormState.pendingRoles[idx];
+        if (role) {
+          role.includeSubordinates = subCb.checked;
+          const label = subCb.closest('.role-subordinate-label');
+          if (label) label.classList.toggle('checked', subCb.checked);
+        }
+        return;
+      }
+
     });
 
     const PERMISSION_GROUPS = [
@@ -2525,6 +4235,15 @@
       addPosOverlay.classList.remove('active');
       requestAnimationFrame(() => { positionNestedSpineGroups(); update(); });
     });
+
+    // Always show the Assign User full page for Logistics Section
+    currentPositionName = 'Logistics Section';
+    assignPageTitle.textContent = 'United States Coast Guard Members';
+    pageHideEls.forEach(el => { if (el) el.style.display = 'none'; });
+    buildAorFilterPanel();
+    buildIncidentFilterPanel();
+    renderUserList(getAvailable('Logistics Section'));
+    assignFullPage.classList.add('active');
   </script>
 </body>
 </html>
